@@ -7,7 +7,7 @@
 - O placar (`placar.py`) é de "demonstrações publicadas", nunca testes nossos.
 - Nunca dizer que testamos o Skydive. Não citar o autor do vídeo de referência nem o patrocinador dele.
 - Guia: `guia/` (PT, `en/`, `es/`) pela skill `projetos-landing-guia`; corpo em `~/projetos/output/skydive-guia/`
-  (`novo-guia.py skydive --monta` / `--idiomas`). Não editar `guia/*.html` à mão.
+  (`novo-guia.py skydive --monta` / `--idiomas`). Depois de todo `--idiomas`: `python3 ~/projetos/output/skydive-guia/acertos.py` e `--guarda` (exemplo em português, termos únicos EN/ES). Não editar `guia/*.html` à mão.
   Antes do push: `python3 ~/projetos/wifi/scripts/pronto-para-revisar.py ~/projetos/skydive` até PRONTO.
 - Vídeo: a marca `<!-- VIDEO: … -->` fica até o explicavideo sair; aí entra o embed nos 3 idiomas + README.
 - Mudou comando ou número → README (3 idiomas, "O processo, do início ao fim"), PLAYBOOK e testes no mesmo commit.
