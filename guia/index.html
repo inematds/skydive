@@ -298,6 +298,7 @@ body.light .scan .veredito.ok{color:#15803d}
 .c-decide .destino{margin:12px 0 4px;font:800 1.05rem Sora,sans-serif;color:var(--amb)}
 .c-decide .destino.cur{transform:scale(1.04)}
 .c-checa .pedido-ex{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.92rem}
+.c-checa .pedido-ex .trad{display:block;margin-top:4px;font-size:.75rem;color:var(--mut)}
 .c-checa .achado{margin:6px 0;font-size:.88rem}
 .c-checa .achado b{display:inline-block;min-width:4.6em;margin-right:6px;padding:2px 8px;border-radius:999px;background:rgba(239,68,68,.16);color:#f87171;font:700 .75rem Sora,sans-serif;text-align:center}
 body.light .c-checa .achado b{color:#b91c1c}
@@ -415,7 +416,7 @@ body.light .c-checa .achado b{color:#b91c1c}
 <section id="jeitos"><div class="wrap">
 <p class="kicker">As 4 peças</p>
 <h2>As quatro peças do kit, com a resposta de verdade</h2>
-<p class="sub">Cada animação mostra a resposta real do kit num exemplo. Os números do Skydive vêm do anúncio da OpenAI de 14/12/2026.</p>
+<p class="sub">Cada animação mostra a resposta real do kit num exemplo. O kit fala português: as respostas, os pedidos prontos e as palavras que a checagem procura são em português. Os números do Skydive vêm do anúncio da OpenAI de 14/12/2026.</p>
 <div class="jeitos-l">
 <article class="jeito-l">
 <div class="scan c-horas" data-cena="5" data-ms="850"><div class="ctl"><span>Pro 100, 1 hora por dia, 5 dias</span><button data-btn="" type="button">Pausar</button></div>
@@ -457,7 +458,7 @@ body.light .c-checa .achado b{color:#b91c1c}
 </article>
 <article class="jeito-l">
 <div class="scan c-checa" data-cena="5" data-ms="850"><div class="ctl"><span>Checagem de um pedido com envio e exclusão</span><button data-btn="" type="button">Pausar</button></div>
-<p class="pedido-ex" data-at="1">"manda um email para o cliente e apaga os antigos"</p>
+<p class="pedido-ex" data-at="1">"manda um email para o cliente e apaga os antigos"<small class="trad">o pedido digitado, em português</small></p>
 <p class="achado" data-at="2"><b>envio</b> leia o texto final na pausa de revisão</p>
 <p class="achado" data-at="3"><b>apagar</b> peça para mover para a lixeira, nunca excluir de vez</p>
 <p class="achado" data-at="4"><b>web</b> lê e-mails: texto escondido pode tentar dar ordens (injeção pela tela)</p>
@@ -467,7 +468,7 @@ body.light .c-checa .achado b{color:#b91c1c}
 <p class="num">Peça 3</p>
 <h3>A checagem do pedido</h3>
 <p class="bom">Aponta o que é arriscado no que você vai falar, antes de falar.</p>
-<p>Procura cinco riscos: dinheiro, envio para outras pessoas, apagar, senha e ler páginas ou e-mails, onde um texto escondido pode tentar dar ordens à IA (a injeção pela tela). Dá o nível, baixo, médio ou alto, e lembra as regras de segurança da OpenAI.</p>
+<p>Procura cinco riscos: dinheiro, envio para outras pessoas, apagar, senha e ler páginas ou e-mails, onde um texto escondido pode tentar dar ordens à IA (a injeção pela tela). Dá o nível, baixo, médio ou alto, e lembra as regras de segurança da OpenAI. As palavras que ela procura são do português: escreva o pedido em português, ou peça para a sua IA traduzir antes de checar.</p>
 <p class="analogia">Como no dia a dia: o checklist do piloto antes de decolar. Leva um minuto e pega o erro antes de ele acontecer.</p>
 <ul class="chips"><li>5 riscos</li><li>nível do risco</li><li>regras da OpenAI</li></ul>
 </div>
@@ -589,7 +590,7 @@ body.light .c-checa .achado b{color:#b91c1c}
 <ul class="lista">
 <li><div><strong>Usar o Skydive por você.</strong><span>Ele não liga o Skydive nem entra na sua conta: faz as contas e as checagens antes.</span></div></li>
 <li><div><strong>Medir a sua franquia de verdade.</strong><span>Usa a estimativa da OpenAI; o número real está no aplicativo.</span></div></li>
-<li><div><strong>Pegar todo risco.</strong><span>A checagem procura palavras; um pedido arriscado escrito de outro jeito pode passar.</span></div></li>
+<li><div><strong>Pegar todo risco.</strong><span>A checagem procura palavras em português; um pedido arriscado escrito de outro jeito, ou em outra língua, pode passar.</span></div></li>
 <li><div><strong>Confirmar a velocidade.</strong><span>17 e 26 vezes são números da OpenAI, de teste interno. Nós não testamos o Skydive.</span></div></li>
 </ul>
 </div>
@@ -638,7 +639,7 @@ body.light .c-checa .achado b{color:#b91c1c}
 <p class="kicker">Perguntas</p>
 <h2>Perguntas antes de começar</h2>
 <div class="faq">
-<details><summary>Preciso programar?</summary><p>Não. A sua IA roda o kit e você responde em português. Para ler os números, nem isso: estão nesta página.</p></details>
+<details><summary>Preciso programar?</summary><p>Não. A sua IA roda o kit e conversa com você na sua língua. Para ler os números, nem isso: estão nesta página.</p></details>
 <details><summary>O kit usa o Skydive ou a minha conta?</summary><p>Não. Ele roda no seu computador, sem internet, e só faz contas e checagens com os números que a OpenAI publicou.</p></details>
 <details><summary>Tenho Plus. Posso usar o Skydive?</summary><p>No lançamento, não: ficou para Pro e Business Premium. O kit você pode usar para se preparar, e a calculadora avisa que o Plus não tem acesso.</p></details>
 <details><summary>Funciona no Windows?</summary><p>O Skydive ainda não; a OpenAI diz "em breve", sem data. O kit roda em qualquer computador com Python.</p></details>

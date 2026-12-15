@@ -298,6 +298,7 @@ body.light .scan .veredito.ok{color:#15803d}
 .c-decide .destino{margin:12px 0 4px;font:800 1.05rem Sora,sans-serif;color:var(--amb)}
 .c-decide .destino.cur{transform:scale(1.04)}
 .c-checa .pedido-ex{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.92rem}
+.c-checa .pedido-ex .trad{display:block;margin-top:4px;font-size:.75rem;color:var(--mut)}
 .c-checa .achado{margin:6px 0;font-size:.88rem}
 .c-checa .achado b{display:inline-block;min-width:4.6em;margin-right:6px;padding:2px 8px;border-radius:999px;background:rgba(239,68,68,.16);color:#f87171;font:700 .75rem Sora,sans-serif;text-align:center}
 body.light .c-checa .achado b{color:#b91c1c}
@@ -415,7 +416,7 @@ body.light .c-checa .achado b{color:#b91c1c}
 <section id="jeitos"><div class="wrap">
 <p class="kicker">The 4 parts</p>
 <h2>The four parts of the kit and what they actually show</h2>
-<p class="sub">Each animation shows what the kit actually returns for an example. The Skydive numbers come from OpenAI’s December 14, 2026 announcement.</p>
+<p class="sub">Each animation shows a real example of what the kit returns. The kit works in Portuguese. Its answers, ready-to-use prompts, and the words it checks for are all in Portuguese. The Skydive figures come from OpenAI’s December 14, 2026 announcement.</p>
 <div class="jeitos-l">
 <article class="jeito-l">
 <div class="scan c-horas" data-cena="5" data-ms="850"><div class="ctl"><span>Pro 100, 1 hour a day, 5 days</span><button data-btn="" type="button">Pause</button></div>
@@ -423,79 +424,79 @@ body.light .c-checa .achado b{color:#b91c1c}
 <div class="dias" data-at="1"><i data-at="2"></i><i data-at="2"></i><i data-at="3"></i><i data-at="3"></i><i data-at="4"></i><b>5 h</b></div>
 <p class="linha" data-at="2">Your usage: 1 h a day</p>
 <p class="linha" data-at="4">5 days = <b>5 h</b> · uses <b>100%</b> · <b>0 h</b> left</p>
-<p class="veredito s" data-at="5">This uses up the entire allowance you share with ChatGPT and Codex.</p>
+<p class="veredito s" data-at="5">This uses up the entire allowance, which you share with ChatGPT and Codex.</p>
 </div>
 <div class="jl-txt">
 <p class="num">Part 1</p>
 <h3>The hours calculator</h3>
 <p class="bom">Shows how much of your weekly allowance you’ll use.</p>
-<p>OpenAI estimates about 5 hours a week on Pro 100, 10 on Pro 200, and 25 on Pro 500 if you use your entire allowance for Skydive at standard speed. The kit does the math for your plan and alerts you if you’ll use more than half.</p>
-<p class="analogia">Like in everyday life: think of your phone’s data plan. Streaming video is great, but it uses the same monthly data you use to send messages.</p>
+<p>OpenAI estimates about 5 hours a week on Pro 100, 10 on Pro 200, and 25 on Pro 500 if you use your entire allowance for Skydive at standard speed. The kit does the math for your plan and warns you when you’ll use more than half.</p>
+<p class="analogia">Like in everyday life: think of your phone’s data plan. Streaming video is great, but it eats into the same monthly data you use for messaging.</p>
 <ul class="chips"><li>Pro 100: ~5 h</li><li>Pro 200: ~10 h</li><li>Pro 500: ~25 h</li></ul>
 </div>
 </article>
 <article class="jeito-l">
 <div class="scan c-decide" data-cena="6" data-ms="750"><div class="ctl"><span>A weekly task in a program with an API</span><button data-btn="" type="button">Pause</button></div>
 <ul class="perg">
-<li data-at="1">Is there an API, terminal, or connector? <em class="sim">yes</em></li>
-<li data-at="2">Will you do this every week? <em class="sim">yes</em></li>
-<li data-at="3">Does it involve money or sending something? <em>no</em></li>
-<li data-at="3">Can you only do it by clicking through screens? <em>no</em></li>
+<li data-at="1">Does it have an API, command line, or connector? <em class="sim">yes</em></li>
+<li data-at="2">Does it repeat every week? <em class="sim">yes</em></li>
+<li data-at="3">Does it involve money or sending anything? <em>no</em></li>
+<li data-at="3">Can you only do it by clicking on the screen? <em>no</em></li>
 <li data-at="4">Do you want to learn by watching? <em>no</em></li>
 </ul>
 <p class="destino" data-at="5">Use CODE</p>
-<p class="linha" data-at="6">There’s an API, so code is faster, costs less, and leaves a record. Write a script once and let it run the task automatically.</p>
+<p class="linha" data-at="6">The program has an API, so code is faster, costs less, and leaves a record. Write a script once and let it run the task for you.</p>
 </div>
 <div class="jl-txt">
 <p class="num">Part 2</p>
 <h3>The decision tool: Skydive or code?</h3>
-<p class="bom">Tells you whether to use Skydive, write code, or do the task yourself.</p>
-<p>An API lets one program talk to another. A terminal lets you type commands (CLI). A connector (MCP) links the AI to a service. If any of these are available, use code. Skydive is handy when you have to work through the screen, like with an older system or a site that can’t export data. It’s also handy for one-time tasks or when you want to learn by watching.</p>
-<p class="analogia">Like in everyday life: you can set your electric bill to autopay and skip the monthly trip to the payment counter. You go to the counter for bills you can’t pay automatically.</p>
+<p class="bom">Tells you whether to use Skydive, use code, or do the task yourself.</p>
+<p>An API lets programs talk to each other. A command-line interface (CLI) lets you type commands. A connector (MCP) links the AI to a service. If any of these are available, use code. Skydive can help when the screen is your only option, like with an older system or a site that can’t export data. It can also help with a one-time task or when you want to learn by watching.</p>
+<p class="analogia">Like in everyday life: you set up autopay for your electric bill. You only go to the payment counter for bills that can’t go on autopay.</p>
 <ul class="chips"><li>Code</li><li>Skydive</li><li>Do it yourself</li></ul>
 </div>
 </article>
 <article class="jeito-l">
 <div class="scan c-checa" data-cena="5" data-ms="850"><div class="ctl"><span>Checking a prompt that asks to send and delete emails</span><button data-btn="" type="button">Pause</button></div>
-<p class="pedido-ex" data-at="1">"Send an email to the client and delete the old ones."</p>
-<p class="achado" data-at="2"><b>send</b> read the final email when the AI pauses for review</p>
-<p class="achado" data-at="3"><b>delete</b> ask the AI to move emails to the trash and avoid permanent deletion</p>
-<p class="achado" data-at="4"><b>web</b> the AI reads emails, where hidden text can try to give it instructions (prompt injection)</p>
-<p class="veredito s" data-at="5">Risk level: HIGH</p>
+<p class="pedido-ex" data-at="1">"manda um email para o cliente e apaga os antigos"<small class="trad">typed in Portuguese: "send the client an email and delete the old ones"</small></p>
+<p class="achado" data-at="2"><b>sending</b> read the final text when the AI pauses for review</p>
+<p class="achado" data-at="3"><b>deleting</b> ask the AI to move items to the trash and avoid deleting them permanently</p>
+<p class="achado" data-at="4"><b>web</b> reading emails can expose the AI to hidden instructions (on-screen prompt injection)</p>
+<p class="veredito s" data-at="5">Risk: HIGH</p>
 </div>
 <div class="jl-txt">
 <p class="num">Part 3</p>
-<h3>The prompt checker</h3>
-<p class="bom">Flags risks in the prompt before you give it to the AI.</p>
-<p>It checks for five risks: handling money, sending things to other people, deleting things, handling passwords, and reading web pages or emails. Hidden text on a page or in an email can try to give the AI instructions. That’s called prompt injection. The checker rates the risk as low, medium, or high and reminds you of OpenAI’s safety rules.</p>
-<p class="analogia">Like in everyday life: a pilot runs through a checklist before takeoff. It takes a minute and catches problems early.</p>
+<h3>The prompt check</h3>
+<p class="bom">Flags risks in your prompt before you say it.</p>
+<p>It checks for five risks: money, sending things to other people, deleting items, passwords, and reading pages or emails. Pages and emails may contain hidden text that tries to give the AI instructions. That’s called on-screen prompt injection. The check rates the risk as low, medium, or high and reminds you of OpenAI’s safety rules. It looks for Portuguese words, so write your prompt in Portuguese or ask your AI to translate it before you run the check.</p>
+<p class="analogia">Like in everyday life: think of a pilot’s checklist before takeoff. It takes a minute and can catch a mistake before it happens.</p>
 <ul class="chips"><li>5 risks</li><li>risk level</li><li>OpenAI’s rules</li></ul>
 </div>
 </article>
 <article class="jeito-l">
-<div class="scan c-pedidos" data-cena="5" data-ms="850"><div class="ctl"><span>Ready-to-use email prompts</span><button data-btn="" type="button">Pause</button></div>
-<p class="temas" data-at="1"><span>calendar</span><span class="ativo">email</span><span>spreadsheets</span><span>learning</span><span>development</span><span>older systems</span></p>
-<p class="fala" data-at="2">"Summarize today’s unread emails in 5 lines, starting with the most urgent."</p>
+<div class="scan c-pedidos" data-cena="5" data-ms="850"><div class="ctl"><span>Ready-to-use prompts for email</span><button data-btn="" type="button">Pause</button></div>
+<p class="temas" data-at="1"><span>calendar</span><span class="ativo">email</span><span>spreadsheet</span><span>learning</span><span>development</span><span>older system</span></p>
+<p class="fala" data-at="2">"Summarize today’s unread emails in 5 lines, most urgent first."</p>
 <p class="fala" data-at="3">"Open Ana’s email about the budget and draft a reply. <mark>Don’t send it.</mark>"</p>
 <p class="veredito ok" data-at="5">End sensitive prompts with "don’t send it" or "don’t delete it."</p>
 </div>
 <div class="jl-txt">
 <p class="num">Part 4</p>
 <h3>The ready-to-use prompts</h3>
-<p class="bom">Prompts in Portuguese that you can say or type, grouped by topic.</p>
-<p>There are 11 prompts across 6 topics: calendar, email, spreadsheets, learning a program, development, and older systems. Each says what you want the AI to do and where to stop, as in "Draft a reply. Don’t send it."</p>
-<p class="analogia">Like in everyday life: a recipe gives you the right amounts. You can adjust the seasoning while keeping the basic measurements right.</p>
-<ul class="chips"><li>6 topics</li><li>11 prompts</li><li>limits at the end</li></ul>
+<p class="bom">Portuguese prompts you can say or type, grouped by topic.</p>
+<p>There are 11 prompts across 6 topics: calendar, email, spreadsheets, learning a program, software development, and older systems. Each prompt says what you want and sets a limit, like "Draft a reply. Don’t send it."</p>
+<p class="analogia">Like in everyday life: think of a recipe with exact measurements. You can change the seasoning and still start with the right amounts.</p>
+<ul class="chips"><li>6 topics</li><li>11 prompts</li><li>each ends with a limit</li></ul>
 </div>
 </article>
 </div>
 <div class="tabela-wrap">
 <table class="tabela">
-<thead><tr><th></th><th>Calculator</th><th>Decision tool</th><th>Prompt checker</th><th>Prompts</th></tr></thead>
+<thead><tr><th></th><th>Calculator</th><th>Decision tool</th><th>Prompt check</th><th>Prompts</th></tr></thead>
 <tbody>
-<tr><th>What it’s for</th><td>see whether your usage fits the weekly allowance</td><td>choose Skydive, code, or doing it yourself</td><td>spot risks before giving the AI the prompt</td><td>start with a prompt that works</td></tr>
-<tr><th>What you enter</th><td>your plan, hours per day, and days</td><td>5 yes-or-no answers</td><td>your prompt</td><td>the topic</td></tr>
-<tr><th>What you get</th><td>% of your allowance used and how much is left</td><td>what to use and what to watch for</td><td>a level and advice for each risk</td><td>prompts and a rule to follow</td></tr>
+<tr><th>What it does</th><td>shows if your usage fits your weekly allowance</td><td>helps you choose Skydive, code, or doing it yourself</td><td>spots risks before you speak</td><td>gives you a prompt to start with</td></tr>
+<tr><th>What you enter</th><td>plan, hours per day, and days</td><td>5 yes-or-no answers</td><td>your prompt</td><td>the topic</td></tr>
+<tr><th>What you get</th><td>% of your allowance used and what’s left</td><td>a recommendation and what to watch for</td><td>a level and advice for each risk</td><td>the prompts and the rule</td></tr>
 </tbody>
 </table>
 </div>
@@ -573,24 +574,24 @@ body.light .c-checa .achado b{color:#b91c1c}
 
 <section id="precisa"><div class="wrap">
 <p class="kicker">Before you install</p>
-<h2>What you need and what the kit can’t do</h2>
-<p class="sub"><strong>To use Skydive:</strong> You need a Mac with the ChatGPT app and a Pro or Business Premium plan. For the kit, all you need is listed below.</p>
+<h2>What you need and what the kit can’t promise</h2>
+<p class="sub"><strong>To use Skydive:</strong> You need a Mac with the ChatGPT app and a Pro or Business Premium plan. For the kit, you only need what’s listed below.</p>
 <div class="duas">
 <div class="bloco">
 <h3>What you need</h3>
 <ul class="lista sim">
-<li><div><strong>A computer with Python 3.</strong><span>The kit is written in Python. It’s the only software the kit requires. If Python isn’t installed on your Mac, your AI can install it with your permission. Tested on Linux with Python 3.12 on December 15, 2026.</span></div></li>
-<li><div><strong>Claude Code or Codex for the easiest setup.</strong><span>These AI tools can work with files and run programs on your computer. They always ask for permission first.</span></div></li>
-<li><div><strong>Nothing else.</strong><span>The kit is free and works offline. You don’t need an account.</span></div></li>
+<li><div><strong>A computer with Python 3.</strong><span>The kit is written in Python. It’s the only software the kit needs. If your Mac doesn’t have Python yet, the AI can install it with your permission. Tested on Linux with Python 3.12 on December 15, 2026.</span></div></li>
+<li><div><strong>Claude Code or Codex for the easiest setup.</strong><span>These AI tools can edit files and run programs on your computer. They ask for your permission first.</span></div></li>
+<li><div><strong>Nothing else.</strong><span>The kit is free, requires no account, and works offline.</span></div></li>
 </ul>
 </div>
 <div class="bloco">
-<h3>What the kit can’t do</h3>
+<h3>What the kit can’t promise</h3>
 <ul class="lista">
-<li><div><strong>Use Skydive for you.</strong><span>The kit does the math and runs checks before you use Skydive. It can’t start Skydive or sign in to your account.</span></div></li>
-<li><div><strong>Measure your actual usage allowance.</strong><span>The kit uses OpenAI’s estimate. The app shows your actual allowance.</span></div></li>
-<li><div><strong>Catch every risk.</strong><span>The check looks for specific words. A risky prompt can slip through if it uses different wording.</span></div></li>
-<li><div><strong>Verify the speed.</strong><span>The 17x and 26x speed figures come from OpenAI’s internal testing. We haven’t tested Skydive.</span></div></li>
+<li><div><strong>Use Skydive for you.</strong><span>The kit runs the numbers and does the checks ahead of time. It can’t turn on Skydive or sign in to your account.</span></div></li>
+<li><div><strong>Measure your exact usage limit.</strong><span>The kit uses OpenAI’s estimate. You can see your actual limit in the app.</span></div></li>
+<li><div><strong>Catch every risk.</strong><span>The check looks for words in Portuguese. A risky prompt can get through if it’s worded differently or written in another language.</span></div></li>
+<li><div><strong>Verify the speed.</strong><span>The 17× and 26× speedups come from OpenAI’s internal tests. We haven’t tested Skydive ourselves.</span></div></li>
 </ul>
 </div>
 </div>
@@ -640,12 +641,12 @@ body.light .c-checa .achado b{color:#b91c1c}
 <p class="kicker">Questions</p>
 <h2>Questions before you get started</h2>
 <div class="faq">
-<details><summary>Do I need to know how to code?</summary><p>No. Your AI runs the kit, and you answer in Portuguese. If you just want the numbers, they're right here on this page.</p></details>
-<details><summary>Does the kit use Skydive or my account?</summary><p>No. It runs offline on your computer and only uses the numbers OpenAI published to do calculations and run checks.</p></details>
-<details><summary>I have Plus. Can I use Skydive?</summary><p>No. At launch, Skydive was available on Pro and Business Premium. You can use the kit to get ready. The calculator lets you know that Plus doesn't include access.</p></details>
-<details><summary>Does it work on Windows?</summary><p>Skydive doesn't work on Windows yet. OpenAI says it's "coming soon" and hasn't given a date. The kit runs on any computer with Python.</p></details>
-<details><summary>Does Skydive record my screen?</summary><p>OpenAI says Skydive doesn't save screenshots, video, or audio. If a safety check flags something, it may keep the transcript, a summary of what was on your screen, and a log of its actions.</p></details>
-<details><summary>When is it better to use code than Skydive?</summary><p>Use code when the program has an API, a command-line interface, or a connector, especially if you do the task often. Set up a script once, and it can run on its own without using any hours from your plan. The decision tool helps you do the math.</p></details>
+<details><summary>Do I need to know how to code?</summary><p>No. Your AI runs the kit and talks with you in your language. If you just want to see the numbers, they're right here on this page.</p></details>
+<details><summary>Does the kit use Skydive or my account?</summary><p>No. It runs offline on your computer. It only runs calculations and checks using the numbers OpenAI published.</p></details>
+<details><summary>I have Plus. Can I use Skydive?</summary><p>At launch, Skydive was only available on Pro and Business Premium. You can use the kit to get ready. The calculator tells you that Plus doesn't include access.</p></details>
+<details><summary>Does it work on Windows?</summary><p>Skydive doesn't work on Windows yet. OpenAI says it's coming soon and hasn't given a date. The kit runs on any computer with Python.</p></details>
+<details><summary>Does Skydive record my screen?</summary><p>OpenAI says Skydive doesn't store screenshots, video, or audio. If a safety check flags something, it may keep the transcript, a summary of what was on your screen, and a log of its actions.</p></details>
+<details><summary>When is code a better choice than Skydive?</summary><p>Code is a better choice when the program has an API, a command-line tool, or a connector, especially for tasks you do over and over. Write a script once and it can run on its own without using up your plan's hours. The decision tool helps you do the math.</p></details>
 </div>
 </div></div></section>
 
