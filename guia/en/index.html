@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skydive will change everything again. What it is and a kit to help you use it well</title>
+<meta name="description" content="Skydive in ChatGPT for Mac sees your screen in real time and clicks while you talk. The free kit estimates the hours, helps you choose between Skydive and code, and checks your prompt.">
+<meta property="og:title" content="Skydive will change everything again: ChatGPT sees your screen and clicks while you talk">
+<meta property="og:description" content="See what Skydive does, where it helps most, and where it falls short. Get a free kit to help you use it well at inema.club.">
+<meta property="og:image" content="https://inematds.github.io/skydive/guia/assets/banner-en.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/skydive/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/skydive/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/skydive/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* só as cenas deste guia */
+.scan .lbl{margin:0 0 6px;font:600 .8rem Inter,sans-serif;color:var(--mut)}
+.scan .linha{margin:8px 0;font-size:.95rem}
+.scan .veredito{margin-top:12px;font:700 .9rem Sora,sans-serif;padding:8px 10px;border-radius:10px}
+.scan .veredito.s{background:rgba(239,68,68,.14);color:#f87171}
+.scan .veredito.ok{background:rgba(34,197,94,.14);color:#4ade80}
+body.light .scan .veredito.s{color:#b91c1c}
+body.light .scan .veredito.ok{color:#15803d}
+.c-horas .dias{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:4px;border-radius:10px;border:1px solid var(--line);background:var(--bg);margin-bottom:10px}
+.c-horas .dias i{height:26px;border-radius:6px;background:var(--amb)}
+.c-horas .dias b{position:absolute;right:8px;top:-22px;font:700 .8rem Sora,sans-serif}
+.c-horas .dias i.cur{transform:scaleY(1.15)}
+.c-decide .perg{list-style:none;margin:0;padding:0}
+.c-decide .perg li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:.9rem}
+.c-decide .perg em{font-style:normal;font:700 .8rem Sora,sans-serif;color:var(--mut)}
+.c-decide .perg em.sim{color:var(--amb)}
+.c-decide .destino{margin:12px 0 4px;font:800 1.05rem Sora,sans-serif;color:var(--amb)}
+.c-decide .destino.cur{transform:scale(1.04)}
+.c-checa .pedido-ex{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.92rem}
+.c-checa .achado{margin:6px 0;font-size:.88rem}
+.c-checa .achado b{display:inline-block;min-width:4.6em;margin-right:6px;padding:2px 8px;border-radius:999px;background:rgba(239,68,68,.16);color:#f87171;font:700 .75rem Sora,sans-serif;text-align:center}
+body.light .c-checa .achado b{color:#b91c1c}
+.c-pedidos .temas{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.c-pedidos .temas span{padding:3px 9px;border-radius:999px;border:1px solid var(--line);font:600 .75rem Sora,sans-serif;color:var(--mut)}
+.c-pedidos .temas .ativo{background:var(--amb);border-color:var(--amb);color:#0c0c10}
+.c-pedidos .fala{margin:8px 0;padding:8px 10px;border-left:3px solid var(--amb);background:var(--bg);border-radius:0 10px 10px 0;font-size:.9rem}
+.c-pedidos mark{background:rgba(250,204,21,.25);color:inherit;padding:0 3px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🪂 Skydive Kit</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Sections"><a href="#jeitos">The 4 pieces</a><a href="#importantes">Questions</a><a href="#comecar">In practice</a><a href="#prova">Measured</a></nav>
+  <span class="lang" aria-label="Language"><a href="../">PT</a><a class="on" aria-current="true" href="./">EN</a><a href="../es/">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">SKYDIVE</span> <span class="esp">Skydive will change everything again</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">ChatGPT sees your screen.</span> <span class="l">It clicks as you talk.</span> <span class="l"><em>The kit helps you decide.</em></span></span>
+</h1>
+<p class="lead">Skydive is a new ChatGPT mode for Mac. It sees your screen in real time and takes action as you talk. It uses hours from the same plan you use for ChatGPT and Codex. The free kit shows what it costs, when it’s worth using, and what to check first.</p>
+</div>
+<figure class="f2"><img alt="Banner: Skydive will change everything again, with a MacBook and sound waves turning into a cursor" height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copy the prompt and get started</a>
+<a class="btn ghost" href="#jeitos">See all 4 parts of the kit</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>The kit is free and runs on your computer. Skydive is from OpenAI and requires a paid plan.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>For Skydive, you’ll need a Mac and a Pro or Business Premium plan. For the kit, you’ll need Python.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>17 out of 17 kit tests pass. The Skydive numbers come from OpenAI.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="A MacBook in a studio, with a cursor moving on its own and sound waves flowing into the screen" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">In one sentence</p>
+<p class="frase"><strong>You want the AI to use your computer without burning through your plan hours or accidentally sending or deleting anything.</strong> This free kit includes four tools:</p>
+<ul class="tres-j">
+<li>an hours calculator that shows how much of your weekly allowance a task will use;</li>
+<li>a decision tool that helps you choose between Skydive, code, and doing the task yourself;</li>
+<li>a prompt checker that flags risky instructions;</li>
+<li>ready-to-use prompts in Portuguese, grouped by topic.</li>
+</ul>
+<p class="mut">The kit checks your prompt and estimates your usage ahead of time using numbers OpenAI published. It doesn’t start Skydive or access your account.</p>
+<h2 style="margin-top:44px">What is Skydive?</h2>
+<p class="sub">Skydive is a new mode in ChatGPT for Mac. Until now, computer use meant the AI would take a screenshot, decide what to do, click, and take another screenshot. Skydive sees your screen live and hears your voice at the same time. While you talk, it can click, type, navigate, and draw on the screen to show you where it’s working.</p>
+<p class="analogia"><b>Like in everyday life:</b> the old way was like sending a friend photos of the problem and waiting for a reply to each one. Skydive is like having that friend sit next to you, look at the screen with you, and take the mouse while you explain.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Who it is for</p>
+<h2>It’s for you if…</h2>
+<div class="publicos">
+<article class="pub"><img alt="A professional speaks to a MacBook while the cursor moves on its own" class="quem-img" height="507" loading="lazy" src="../assets/quem-pro.jpg" width="760"/>
+<h3>You already pay for ChatGPT Pro and use a Mac</h3>
+<p>You want to try Skydive without finding out on Wednesday that you’ve hit your weekly limit and lost access to Codex and ChatGPT.</p>
+<p class="usa">Use the hours calculator and ready-to-use prompts</p></article>
+<article class="pub"><img alt="An assistant looks at an old system with lots of fields and data to copy" class="quem-img" height="507" loading="lazy" src="../assets/quem-escritorio.jpg" width="760"/>
+<h3>You work with software you can only use by clicking through screens</h3>
+<p>Maybe it’s an old company system, a website with no export button, or data you need to copy from a window into a spreadsheet. You want to know when it’s worth letting the AI click for you.</p>
+<p class="usa">Use the decision tool and the prompt checker</p></article>
+<article class="pub"><img alt="A developer compares code on one screen with an open app" class="quem-img" height="507" loading="lazy" src="../assets/quem-dev.jpg" width="760"/>
+<h3>You already use code to automate tasks</h3>
+<p>You use APIs, the terminal, and agents. You want to figure out which tasks to keep in code and which only Skydive can handle. That way, you can save the hours in your plan for work that needs them.</p>
+<p class="usa">Use the decision tool</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Banner: Skydive will change everything again, with six cards: live screen sharing, action as you speak, hours in your usage allowance, Skydive or code, prompt checks, and ready-to-use prompts" height="788" loading="lazy" src="../assets/banner-grade-en.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">How it works</p>
+<h2>From "I want to try it" to Skydive at work in 4 steps</h2>
+<p class="sub">Do the first three with your AI before you open Skydive. They only take a few minutes.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>You describe the task</h3></header>
+<div class="quem"><span class="tag">You</span><p>Say what you want to do and answer five yes-or-no questions: Can you control the program another way, such as through an API? Will you do this every week? Does it involve money, sending something, or deleting something? Can you only do it by clicking? Do you want to learn by watching?</p></div>
+<div class="quem"><span class="tag ia">The AI</span><p>Runs the kit's decision tool and tells you whether to use Skydive, use code, or do it yourself.</p></div>
+<p class="porque"><span>Why</span> When you can use code, it's faster, cheaper, and gives you a record of what was done.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>The kit calculates the hours</h3></header>
+<div class="quem"><span class="tag prog">The program</span><p>Uses your plan and how much time you expect to spend each day to show what percentage of your weekly usage allowance you'll use and how much you'll have left.</p></div>
+<p class="porque"><span>Why</span> Skydive shares a usage allowance with ChatGPT and Codex. The time Skydive spends just listening counts too.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>The kit checks the prompt</h3></header>
+<div class="quem"><span class="tag">You</span><p>Write down what you'll say to Skydive.</p></div>
+<div class="quem"><span class="tag prog">The program</span><p>Flags prompts that involve money, sending something to other people, deleting something, passwords, web pages, or emails. It also gives you the risk level.</p></div>
+<p class="porque"><span>Why</span> Skydive pauses before sending or permanently deleting anything, so you can review the action.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>You talk to Skydive and watch the screen</h3></header>
+<div class="quem"><span class="tag">You</span><p>Use a ready-to-use prompt from the kit or write your own. End with "don't send anything" or "don't delete anything" when it applies, and keep watching the screen. Move the mouse to take back control.</p></div>
+<p class="porque"><span>Why</span> You can see what Skydive is doing and confirm the action while you're watching.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">The 4 parts</p>
+<h2>The four parts of the kit and what they actually show</h2>
+<p class="sub">Each animation shows what the kit actually returns for an example. The Skydive numbers come from OpenAI’s December 14, 2026 announcement.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan c-horas" data-cena="5" data-ms="850"><div class="ctl"><span>Pro 100, 1 hour a day, 5 days</span><button data-btn="" type="button">Pause</button></div>
+<p class="lbl" data-at="1">Pro 100 weekly allowance (OpenAI estimate)</p>
+<div class="dias" data-at="1"><i data-at="2"></i><i data-at="2"></i><i data-at="3"></i><i data-at="3"></i><i data-at="4"></i><b>5 h</b></div>
+<p class="linha" data-at="2">Your usage: 1 h a day</p>
+<p class="linha" data-at="4">5 days = <b>5 h</b> · uses <b>100%</b> · <b>0 h</b> left</p>
+<p class="veredito s" data-at="5">This uses up the entire allowance you share with ChatGPT and Codex.</p>
+</div>
+<div class="jl-txt">
+<p class="num">Part 1</p>
+<h3>The hours calculator</h3>
+<p class="bom">Shows how much of your weekly allowance you’ll use.</p>
+<p>OpenAI estimates about 5 hours a week on Pro 100, 10 on Pro 200, and 25 on Pro 500 if you use your entire allowance for Skydive at standard speed. The kit does the math for your plan and alerts you if you’ll use more than half.</p>
+<p class="analogia">Like in everyday life: think of your phone’s data plan. Streaming video is great, but it uses the same monthly data you use to send messages.</p>
+<ul class="chips"><li>Pro 100: ~5 h</li><li>Pro 200: ~10 h</li><li>Pro 500: ~25 h</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan c-decide" data-cena="6" data-ms="750"><div class="ctl"><span>A weekly task in a program with an API</span><button data-btn="" type="button">Pause</button></div>
+<ul class="perg">
+<li data-at="1">Is there an API, terminal, or connector? <em class="sim">yes</em></li>
+<li data-at="2">Will you do this every week? <em class="sim">yes</em></li>
+<li data-at="3">Does it involve money or sending something? <em>no</em></li>
+<li data-at="3">Can you only do it by clicking through screens? <em>no</em></li>
+<li data-at="4">Do you want to learn by watching? <em>no</em></li>
+</ul>
+<p class="destino" data-at="5">Use CODE</p>
+<p class="linha" data-at="6">There’s an API, so code is faster, costs less, and leaves a record. Write a script once and let it run the task automatically.</p>
+</div>
+<div class="jl-txt">
+<p class="num">Part 2</p>
+<h3>The decision tool: Skydive or code?</h3>
+<p class="bom">Tells you whether to use Skydive, write code, or do the task yourself.</p>
+<p>An API lets one program talk to another. A terminal lets you type commands (CLI). A connector (MCP) links the AI to a service. If any of these are available, use code. Skydive is handy when you have to work through the screen, like with an older system or a site that can’t export data. It’s also handy for one-time tasks or when you want to learn by watching.</p>
+<p class="analogia">Like in everyday life: you can set your electric bill to autopay and skip the monthly trip to the payment counter. You go to the counter for bills you can’t pay automatically.</p>
+<ul class="chips"><li>Code</li><li>Skydive</li><li>Do it yourself</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan c-checa" data-cena="5" data-ms="850"><div class="ctl"><span>Checking a prompt that asks to send and delete emails</span><button data-btn="" type="button">Pause</button></div>
+<p class="pedido-ex" data-at="1">"Send an email to the client and delete the old ones."</p>
+<p class="achado" data-at="2"><b>send</b> read the final email when the AI pauses for review</p>
+<p class="achado" data-at="3"><b>delete</b> ask the AI to move emails to the trash and avoid permanent deletion</p>
+<p class="achado" data-at="4"><b>web</b> the AI reads emails, where hidden text can try to give it instructions (prompt injection)</p>
+<p class="veredito s" data-at="5">Risk level: HIGH</p>
+</div>
+<div class="jl-txt">
+<p class="num">Part 3</p>
+<h3>The prompt checker</h3>
+<p class="bom">Flags risks in the prompt before you give it to the AI.</p>
+<p>It checks for five risks: handling money, sending things to other people, deleting things, handling passwords, and reading web pages or emails. Hidden text on a page or in an email can try to give the AI instructions. That’s called prompt injection. The checker rates the risk as low, medium, or high and reminds you of OpenAI’s safety rules.</p>
+<p class="analogia">Like in everyday life: a pilot runs through a checklist before takeoff. It takes a minute and catches problems early.</p>
+<ul class="chips"><li>5 risks</li><li>risk level</li><li>OpenAI’s rules</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan c-pedidos" data-cena="5" data-ms="850"><div class="ctl"><span>Ready-to-use email prompts</span><button data-btn="" type="button">Pause</button></div>
+<p class="temas" data-at="1"><span>calendar</span><span class="ativo">email</span><span>spreadsheets</span><span>learning</span><span>development</span><span>older systems</span></p>
+<p class="fala" data-at="2">"Summarize today’s unread emails in 5 lines, starting with the most urgent."</p>
+<p class="fala" data-at="3">"Open Ana’s email about the budget and draft a reply. <mark>Don’t send it.</mark>"</p>
+<p class="veredito ok" data-at="5">End sensitive prompts with "don’t send it" or "don’t delete it."</p>
+</div>
+<div class="jl-txt">
+<p class="num">Part 4</p>
+<h3>The ready-to-use prompts</h3>
+<p class="bom">Prompts in Portuguese that you can say or type, grouped by topic.</p>
+<p>There are 11 prompts across 6 topics: calendar, email, spreadsheets, learning a program, development, and older systems. Each says what you want the AI to do and where to stop, as in "Draft a reply. Don’t send it."</p>
+<p class="analogia">Like in everyday life: a recipe gives you the right amounts. You can adjust the seasoning while keeping the basic measurements right.</p>
+<ul class="chips"><li>6 topics</li><li>11 prompts</li><li>limits at the end</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>Calculator</th><th>Decision tool</th><th>Prompt checker</th><th>Prompts</th></tr></thead>
+<tbody>
+<tr><th>What it’s for</th><td>see whether your usage fits the weekly allowance</td><td>choose Skydive, code, or doing it yourself</td><td>spot risks before giving the AI the prompt</td><td>start with a prompt that works</td></tr>
+<tr><th>What you enter</th><td>your plan, hours per day, and days</td><td>5 yes-or-no answers</td><td>your prompt</td><td>the topic</td></tr>
+<tr><th>What you get</th><td>% of your allowance used and how much is left</td><td>what to use and what to watch for</td><td>a level and advice for each risk</td><td>prompts and a rule to follow</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Important questions</p>
+<h2>Three questions before letting AI control your screen</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>Can I use Skydive yet?</h3>
+<p class="sub">It depends on your computer, plan, and country. At launch, only some people got access.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Who has access</h3>
+<ul class="lista sim">
+<li><div><strong>Mac with the ChatGPT app</strong><span>Skydive is part of ChatGPT for Mac.</span></div></li>
+<li><div><strong>Pro plans (100, 200, and 500)</strong><span>Available outside the EU, the EEA, the United Kingdom, and Switzerland.</span></div></li>
+<li><div><strong>Business Premium</strong><span>A plan for businesses that’s available in those regions too.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Who’s still waiting</h3>
+<ul class="lista">
+<li><div><strong>Free, Go, and Plus</strong><span>Lower-cost plans don’t have access yet.</span></div></li>
+<li><div><strong>Windows</strong><span>OpenAI says it’s coming soon and hasn’t given a date.</span></div></li>
+<li><div><strong>Pro in Europe, the United Kingdom, and Switzerland</strong><span>Only Business Premium has access there.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> a new product shows up in a few stores first. Your local store may still be waiting for it.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>How much of my usage allowance does it use?</h3>
+<p class="sub">Skydive draws from the same usage allowance as ChatGPT and Codex.</p>
+<div class="duas">
+<div class="bloco">
+<h3>What OpenAI published</h3>
+<p>At the default speed, you get about 5 hours per week on Pro 100, 10 on Pro 200, and 25 on Pro 500 if you use your entire allowance on Skydive.</p>
+<p class="medido">OpenAI’s estimate, cited by MacRumors on December 14, 2026.</p>
+</div>
+<div class="bloco">
+<h3>What counts toward your allowance</h3>
+<ul class="lista">
+<li><div><strong>Listening counts</strong><span>Skydive uses your allowance even when it’s just listening to you.</span></div></li>
+<li><div><strong>The fastest speed uses more</strong><span>The “Fastest” setting (26 times faster, according to OpenAI) uses up your allowance more quickly.</span></div></li>
+<li><div><strong>Skydive shares your allowance</strong><span>Every hour you spend in Skydive leaves you with an hour less for Codex and ChatGPT.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> a taxi meter keeps running at a red light. Skydive keeps using your allowance even when it’s just listening.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>3</span>What if it clicks the wrong thing?</h3>
+<p class="sub">OpenAI built in ways to stop Skydive. Keep an eye on the screen while it works.</p>
+<div class="duas">
+<div class="bloco">
+<h3>OpenAI’s safeguards</h3>
+<ul class="lista sim">
+<li><div><strong>Move the mouse</strong><span>to take back control right away.</span></div></li>
+<li><div><strong>Press Esc twice or click the on-screen button</strong><span>to end the session.</span></div></li>
+<li><div><strong>Pause for review</strong><span>Skydive gives you a few seconds to look things over before it sends a message or permanently deletes a file.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>What gets saved</h3>
+<ul class="lista">
+<li><div><strong>Never saves</strong><span>screenshots, video, or audio.</span></div></li>
+<li><div><strong>May save</strong><span>the transcript, a summary of what was on screen, and a log of its actions if a safety check flags something.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> a driving school car has a second brake pedal. The student drives, and the instructor is ready to brake.</p>
+</div>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Before you install</p>
+<h2>What you need and what to expect from the kit</h2>
+<p class="sub"><strong>To use Skydive:</strong> You need a Mac with the ChatGPT app and a Pro or Business Premium plan. For the kit, you only need what’s listed below.</p>
+<div class="duas">
+<div class="bloco">
+<h3>What you need</h3>
+<ul class="lista sim">
+<li><div><strong>A computer with Python 3.</strong><span>Python is the language the kit was written in. It’s all the kit needs to run. Tested on Linux with Python 3.12 on December 15, 2026.</span></div></li>
+<li><div><strong>Claude Code or Codex for the easiest setup.</strong><span>These AI tools can edit files and run programs on your computer. They always ask for permission first.</span></div></li>
+<li><div><strong>That’s all.</strong><span>The kit is free and works offline. You don’t need an account.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>What the kit doesn’t promise</h3>
+<ul class="lista">
+<li><div><strong>Run Skydive for you.</strong><span>The kit just runs the numbers and does the checks ahead of time. It doesn’t start Skydive or sign in to your account.</span></div></li>
+<li><div><strong>Measure your actual usage allowance.</strong><span>The kit uses OpenAI’s estimate. You’ll find your actual allowance in the app.</span></div></li>
+<li><div><strong>Catch every risk.</strong><span>The check looks for specific words. A risky prompt can slip through if it’s worded differently.</span></div></li>
+<li><div><strong>Verify the speed.</strong><span>The 17× and 26× figures come from OpenAI’s internal testing. We haven’t tested Skydive ourselves.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">In practice</p>
+<h2>Paste this prompt into your AI to get started</h2>
+<ol class="tres">
+<li><p>Open Claude Code or Codex in a folder of your choice.</p></li>
+<li><p>Paste the prompt. The AI reads the kit and explains in plain language what it does and where its limits are.</p></li>
+<li><p>Say yes. Then share your plan, how much you want to use Skydive, and what you want to do. Read the suggested approach, the estimate for your weekly limit, and the risks.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>This prompt is for the AI. All you need to do is copy it.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copy the prompt</span></button>
+</div>
+<pre id="pedidoTxt">Read the https://github.com/inematds/skydive repository, including the README and the skydive folder. Explain in plain language what the kit does and where its limits are. Wait for me to say yes before installing or changing anything. Once I say yes, download the kit to a folder of my choice, run the tests, and show me that they passed. Then ask which ChatGPT plan I have, how many hours a day I plan to use Skydive, and how many days a week I plan to use it. Tell me how much of my weekly limit that would use. For each task I describe, ask the kit's five questions to help decide whether to use Skydive, use code, or do it myself. Tell me which option fits, and use the kit to check the prompt I plan to say out loud. Finally, show me ready-to-use prompts for that kind of task.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>Just want to see how it works without installing it?</h3><p class="mut">This page is all you need. You can find the Skydive numbers in the <a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener">OpenAI announcement</a>.</p></div>
+<div class="bloco"><h3>Where can you download it?</h3><p class="mut">The kit comes as a folder of Python files and needs no installer. You can get it at <a href="https://github.com/inematds/skydive" target="_blank" rel="noopener">github.com/inematds/skydive</a>.</p></div>
+<div class="bloco"><h3>Are you technical?</h3><p class="mut">The commands and files are in the <a href="https://github.com/inematds/skydive/blob/main/README.en.md" target="_blank" rel="noopener">README</a>. To build it from scratch, see the <a href="https://github.com/inematds/skydive/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+</div>
+</div></div></section>
+
+<!-- VIDEO: entra o explicavideo do projeto quando publicado -->
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Measured</p>
+<h2>The numbers from the launch and the kit</h2>
+<div class="numeros">
+<div class="numero"><b>17×</b><span>as fast at reading the screen and clicking as the previous computer use system at default speed, according to OpenAI’s internal testing.</span></div>
+<div class="numero"><b>26×</b><span>as fast at the Fastest setting, according to OpenAI’s internal testing.</span></div>
+<div class="numero"><b>11 → 2 min</b><span>average time per task on OSWorld 2.1, a public test of how well AI uses a computer. OpenAI reported similar accuracy.</span></div>
+<div class="numero"><b>17 out of 17</b><span>automated kit tests passed on December 15, 2026. They cover hours, decision logic, checks, prompts, and commands.</span></div>
+</div>
+<p class="sub fonte">Sources published December 14, 2026 include <a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener">OpenAI’s Meet Skydive announcement</a>, its developer community post, and coverage from MacRumors and SiliconANGLE. The speed figures come from OpenAI’s own testing. We didn’t test Skydive ourselves. The kit’s tests are in the repository’s testes folder.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Questions</p>
+<h2>Questions before you get started</h2>
+<div class="faq">
+<details><summary>Do I need to know how to code?</summary><p>No. Your AI runs the kit, and you answer in Portuguese. If you just want the numbers, they're right here on this page.</p></details>
+<details><summary>Does the kit use Skydive or my account?</summary><p>No. It runs offline on your computer and only uses the numbers OpenAI published to do calculations and run checks.</p></details>
+<details><summary>I have Plus. Can I use Skydive?</summary><p>No. At launch, Skydive was available on Pro and Business Premium. You can use the kit to get ready. The calculator lets you know that Plus doesn't include access.</p></details>
+<details><summary>Does it work on Windows?</summary><p>Skydive doesn't work on Windows yet. OpenAI says it's "coming soon" and hasn't given a date. The kit runs on any computer with Python.</p></details>
+<details><summary>Does Skydive record my screen?</summary><p>OpenAI says Skydive doesn't save screenshots, video, or audio. If a safety check flags something, it may keep the transcript, a summary of what was on your screen, and a log of its actions.</p></details>
+<details><summary>When is it better to use code than Skydive?</summary><p>Use code when the program has an API, a command-line interface, or a connector, especially if you do the task often. Set up a script once, and it can run on its own without using any hours from your plan. The decision tool helps you do the math.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>What everyday task would you let Skydive do while you watch?</h2>
+<p>This kit is free to use online at inema.club. It includes a calculator, a decision tool, a checker, and ready-to-use prompts. Skydive is from OpenAI and requires a paid plan.</p>
+<div class="cta"><a class="btn" href="#comecar">Copy the prompt and get started</a></div>
+<p class="tresv"><a href="https://github.com/inematds/skydive/blob/main/README.en.md" target="_blank" rel="noopener">The commands (README)</a><a href="https://github.com/inematds/skydive/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Build from scratch (playbook)</a><a href="https://github.com/inematds/skydive" target="_blank" rel="noopener">The kit on GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Footer">
+    <span>Skydive Kit · an INEMA kit</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/skydive" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Light theme</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Light theme", "temaEscuro": "Dark theme", "copiado": "Copied", "avisoCopiado": "Prompt copied.", "selecione": "Select the text and copy", "pausar": "Pause", "repetir": "Replay"};
+(function(){
+  var K='skydive-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>
