@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skydive will change everything again. What it is and a kit to help you use it well</title>
-<meta name="description" content="Skydive in ChatGPT for Mac sees your screen in real time and clicks while you talk. The free kit estimates the hours, helps you choose between Skydive and code, and checks your prompt.">
+<title>Skydive will change everything again: what it is and a kit to help you use it</title>
+<meta name="description" content="Skydive in ChatGPT for Mac sees your screen live and clicks while you talk. The free kit estimates the hours, helps you choose between Skydive and code, and checks the prompt.">
 <meta property="og:title" content="Skydive will change everything again: ChatGPT sees your screen and clicks while you talk">
-<meta property="og:description" content="See what Skydive does, where it helps most, and where it falls short. Get a free kit to help you use it well at inema.club.">
+<meta property="og:description" content="Find out what Skydive is, its biggest benefit, and where it has limits. Get the free kit at inema.club.">
 <meta property="og:image" content="https://inematds.github.io/skydive/guia/assets/banner-en.jpg">
 <link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/skydive/guia/">
 <link rel="alternate" hreflang="en" href="https://inematds.github.io/skydive/guia/en/">
@@ -280,6 +280,17 @@
   .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
 
 /* só as cenas deste guia */
+.c-horas .dias i.fora{background:#ef4444}
+.c-horas .dias .teto{position:absolute;left:calc(54% + 2px);top:-4px;bottom:-4px;border-left:2px dashed var(--txt)}
+.c-preparo .fase{margin:10px 0 4px;font:800 .75rem Sora,sans-serif;letter-spacing:.08em;color:var(--amb)}
+.c-preparo .item{margin:4px 0;font-size:.86rem}
+.c-preparo .item.alerta{color:var(--amb)}
+.c-placar .barra{display:grid;grid-template-columns:6.5em 1fr 1.6em;align-items:center;gap:8px;margin:6px 0;font-size:.85rem}
+.c-placar .barra b{font:700 .8rem Sora,sans-serif}
+.c-placar .barra i{display:block;height:14px;border-radius:6px;width:calc(var(--n) * 16%);background:var(--mut)}
+.c-placar .barra.ok i{background:#22c55e}.c-placar .barra.aj i{background:var(--amb)}.c-placar .barra.le i{background:#38bdf8}
+.c-placar .barra.fa i{background:#ef4444}.c-placar .barra.nf i{background:var(--line)}
+.c-placar .barra em{font-style:normal;font:700 .85rem Sora,sans-serif}
 .scan .lbl{margin:0 0 6px;font:600 .8rem Inter,sans-serif;color:var(--mut)}
 .scan .linha{margin:8px 0;font-size:.95rem}
 .scan .veredito{margin-top:12px;font:700 .9rem Sora,sans-serif;padding:8px 10px;border-radius:10px}
@@ -318,7 +329,7 @@ body.light .c-checa .achado b{color:#b91c1c}
     <span class="sep" aria-hidden="true">-</span>
     <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
   </span>
-  <nav class="menu" aria-label="Sections"><a href="#jeitos">The 4 pieces</a><a href="#importantes">Questions</a><a href="#comecar">In practice</a><a href="#prova">Measured</a></nav>
+  <nav class="menu" aria-label="Sections"><a href="#jeitos">The 6 parts</a><a href="#importantes">Questions</a><a href="#comecar">In practice</a><a href="#prova">Measured</a></nav>
   <span class="lang" aria-label="Language"><a href="../">PT</a><a class="on" aria-current="true" href="./">EN</a><a href="../es/">ES</a></span>
 </div></div>
 
@@ -328,175 +339,216 @@ body.light .c-checa .achado b{color:#b91c1c}
 <span class="marcao"><span class="nm">SKYDIVE</span> <span class="esp">Skydive will change everything again</span></span><span class="vh">: </span>
 <span class="manchete"><span class="l">ChatGPT sees your screen.</span> <span class="l">It clicks as you speak.</span> <span class="l"><em>The kit helps you decide.</em></span></span>
 </h1>
-<p class="lead">Skydive is a new ChatGPT mode for Mac. It sees your screen in real time and takes action while you talk. It uses the same pool of plan hours as ChatGPT and Codex. The free kit shows what it costs, when it's worth using, and what to check first.</p>
+<p class="lead">Skydive is a new ChatGPT mode for Mac. It sees your screen in real time and takes action as you speak. It uses hours from the same plan you use for ChatGPT and Codex. The free kit shows you what it costs, when it’s worth using, and what to check first.</p>
 </div>
-<figure class="f2"><img alt="Banner that reads “Skydive will change everything again” and shows a MacBook with voice waves turning into a cursor" height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
+<figure class="f2"><img alt="Banner reading “Skydive will change everything again,” with a MacBook and sound waves turning into a cursor" height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
 <div class="h-bot">
 <div class="cta">
 <a class="btn" href="#comecar">Copy the prompt and get started</a>
-<a class="btn ghost" href="#jeitos">See all 4 parts of the kit</a>
+<a class="btn ghost" href="#jeitos">See all 6 parts of the kit</a>
 </div>
 <ul class="fatos">
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>The kit is free and runs on your computer. OpenAI's Skydive requires a paid plan.</span></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Skydive requires a Mac and a Pro or Business Premium plan. The kit requires Python.</span></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>17 automated tests verified the kit. The Skydive numbers come from OpenAI.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>The kit is free and runs on your computer. Skydive is from OpenAI and requires a paid plan.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Skydive needs a Mac and a Pro or Business Premium plan. The kit needs Python.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>29 automated tests check the kit. The Skydive figures come from OpenAI.</span></li>
 </ul>
 </div>
-<figure class="f1"><img alt="A MacBook in a studio, with a cursor moving on its own and voice waves flowing into the screen" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+<figure class="f1"><img alt="A MacBook in a studio, with a cursor moving on its own and sound waves flowing into the screen" height="733" src="../assets/hero.jpg" width="1100"/></figure>
 </div></header>
 
 <main>
 
 <section id="resumo"><div class="wrap"><div class="col">
 <p class="kicker">In one sentence</p>
-<p class="frase"><strong>You want the AI to use your computer without burning through your plan hours or accidentally sending or deleting anything.</strong> This free kit includes four tools:</p>
+<p class="frase"><strong>You want the AI to use your computer without burning through your plan’s hours or accidentally sending or deleting anything.</strong> This free kit includes six tools:</p>
 <ul class="tres-j">
-<li>an hours calculator that shows how much of your weekly allowance a task will use;</li>
-<li>a decision tool that helps you choose between Skydive, code, and doing the task yourself;</li>
-<li>a prompt checker that flags risky instructions;</li>
-<li>ready-to-use prompts in Portuguese, grouped by topic.</li>
+<li>the hours calculator: how much of your weekly allowance you’ll use;</li>
+<li>the decision tool: whether to use Skydive, write code, or do the task yourself;</li>
+<li>the prompt check: what might be risky in what you plan to say;</li>
+<li>ready-to-use prompts in Portuguese, organized by topic;</li>
+<li>the checklist: what to do before you start, while you work, and when you finish;</li>
+<li>the scorecard: what worked and what went wrong in published demos.</li>
 </ul>
-<p class="mut">The kit checks your prompt and estimates your usage ahead of time using numbers OpenAI published. It doesn’t start Skydive or access your account.</p>
+<p class="mut">The kit won’t start Skydive or access your account. It runs the numbers and checks ahead of time using figures published by OpenAI.</p>
 <h2 style="margin-top:44px">What is Skydive?</h2>
-<p class="sub">Skydive is a new mode in ChatGPT for Mac. Until now, computer use meant the AI would take a screenshot, decide what to do, click, and take another screenshot. Skydive sees your screen live and hears your voice at the same time. While you talk, it can click, type, navigate, and draw on the screen to show you where it’s working.</p>
-<p class="analogia"><b>Like in everyday life:</b> the old way was like sending a friend photos of the problem and waiting for a reply to each one. Skydive is like having that friend sit next to you, look at the screen with you, and take the mouse while you explain.</p>
+<p class="sub">It’s a new mode in ChatGPT for Mac. Until now, an AI using your computer would take a screenshot, think, click, and take another screenshot. This is called computer use. Skydive sees your screen live and hears your voice at the same time. It starts working while you talk. It clicks, types, navigates, and draws on the screen to show you where it is.</p>
+<p class="analogia"><b>Like in everyday life:</b> the old way was like sending photos of a problem to a friend and waiting for a reply after each one. Skydive is like having that friend sit beside you, look at the screen with you, and take the mouse while you explain.</p>
 </div></div></section>
 
 <section id="quem"><div class="wrap">
 <p class="kicker">Who it is for</p>
-<h2>It’s for you if…</h2>
+<h2>This is for you if…</h2>
 <div class="publicos">
-<article class="pub"><img alt="A professional speaks to a MacBook while the cursor moves on its own" class="quem-img" height="507" loading="lazy" src="../assets/quem-pro.jpg" width="760"/>
+<article class="pub"><img alt="A professional speaks to their MacBook while the cursor moves on its own" class="quem-img" height="507" loading="lazy" src="../assets/quem-pro.jpg" width="760"/>
 <h3>You already pay for ChatGPT Pro and use a Mac</h3>
-<p>You want to try Skydive without finding out on Wednesday that you’ve hit your weekly limit and lost access to Codex and ChatGPT.</p>
-<p class="usa">Use the hours calculator and ready-to-use prompts</p></article>
-<article class="pub"><img alt="An assistant looks at an old system with lots of fields and data to copy" class="quem-img" height="507" loading="lazy" src="../assets/quem-escritorio.jpg" width="760"/>
-<h3>You work with software you can only use by clicking through screens</h3>
-<p>Maybe it’s an old company system, a website with no export button, or data you need to copy from a window into a spreadsheet. You want to know when it’s worth letting the AI click for you.</p>
-<p class="usa">Use the decision tool and the prompt checker</p></article>
+<p>You want to try Skydive without hitting your weekly allowance by Wednesday and losing access to Codex and ChatGPT for the rest of the week.</p>
+<p class="usa">Use the hours calculator, the setup guide, and the scorecard</p></article>
+<article class="pub"><img alt="An assistant looks at an older system with lots of fields and data to copy" class="quem-img" height="507" loading="lazy" src="../assets/quem-escritorio.jpg" width="760"/>
+<h3>You work with software you can only use through its interface</h3>
+<p>Maybe it's an older system at work, a website with no export button, or data you have to copy from a window into a spreadsheet. You want to know when it makes sense to let the AI click for you.</p>
+<p class="usa">Use the decision tool, the prompt check, and the ready-to-use prompts</p></article>
 <article class="pub"><img alt="A developer compares code on one screen with an open app" class="quem-img" height="507" loading="lazy" src="../assets/quem-dev.jpg" width="760"/>
-<h3>You already use code to automate tasks</h3>
-<p>You use APIs, the terminal, and agents. You want to figure out which tasks to keep in code and which only Skydive can handle. That way, you can save the hours in your plan for work that needs them.</p>
+<h3>You already automate tasks with code</h3>
+<p>You use APIs, the terminal, and agents. You want to know which tasks to keep in code and which only Skydive can handle. That way, you save your allowance when a script works better.</p>
 <p class="usa">Use the decision tool</p></article>
 </div>
 </div></section>
 
 <section id="passos"><div class="wrap">
-<figure class="largo topo-sec"><img alt="Banner: Skydive will change everything again, with six cards: live screen sharing, action as you speak, hours in your usage allowance, Skydive or code, prompt checks, and ready-to-use prompts" height="788" loading="lazy" src="../assets/banner-grade-en.jpg" width="1400"/></figure>
+<figure class="largo topo-sec"><img alt="Banner: Skydive will change everything again, with six cards: live screen video, it acts as you speak, weekly allowance, Skydive or code, prompt check, and ready-to-use prompts" height="788" loading="lazy" src="../assets/banner-grade-en.jpg" width="1400"/></figure>
 <hr class="risco"/>
 <p class="kicker">How it works</p>
 <h2>From "I want to try it" to Skydive at work in 4 steps</h2>
-<p class="sub">Do the first three with your AI before you open Skydive. They only take a few minutes.</p>
+<p class="sub">You do the first three steps before opening Skydive. They take just a few minutes with your AI.</p>
 <div class="passos">
 <article class="passo">
 <header><span class="n">1</span><h3>You describe the task</h3></header>
-<div class="quem"><span class="tag">You</span><p>Say what you want to do and answer five yes-or-no questions: Can you control the program another way, such as through an API? Will you do this every week? Does it involve money, sending something, or deleting something? Can you only do it by clicking? Do you want to learn by watching?</p></div>
-<div class="quem"><span class="tag ia">The AI</span><p>Runs the kit's decision tool and tells you whether to use Skydive, use code, or do it yourself.</p></div>
-<p class="porque"><span>Why</span> When you can use code, it's faster, cheaper, and gives you a record of what was done.</p>
+<div class="quem"><span class="tag">You</span><p>Say what you want to do and answer five yes-or-no questions: Can the program be controlled through code (an API)? Will you do this every week? Does it involve money, sending, or deleting? Do you have to click to get it done? Do you want to learn by watching?</p></div>
+<div class="quem"><span class="tag ia">The AI</span><p>It runs the kit’s decision tool and tells you what to use: Skydive, code, or do it yourself.</p></div>
+<p class="porque"><span>Why</span> When you can use code, it’s faster and cheaper, and it leaves a record of what was done.</p>
 </article>
 <article class="passo">
 <header><span class="n">2</span><h3>The kit calculates the hours</h3></header>
-<div class="quem"><span class="tag prog">The program</span><p>Uses your plan and how much time you expect to spend each day to show what percentage of your weekly usage allowance you'll use and how much you'll have left.</p></div>
-<p class="porque"><span>Why</span> Skydive shares a usage allowance with ChatGPT and Codex. The time Skydive spends just listening counts too.</p>
+<div class="quem"><span class="tag prog">The program</span><p>It uses your plan and how much time you expect to spend each day to show what percentage of your weekly allowance you’ll use and how much you’ll have left.</p></div>
+<p class="porque"><span>Why</span> Skydive shares an allowance with ChatGPT and Codex. Time spent just listening counts too.</p>
 </article>
 <article class="passo">
 <header><span class="n">3</span><h3>The kit checks the prompt</h3></header>
-<div class="quem"><span class="tag">You</span><p>Write down what you'll say to Skydive.</p></div>
-<div class="quem"><span class="tag prog">The program</span><p>Flags prompts that involve money, sending something to other people, deleting something, passwords, web pages, or emails. It also gives you the risk level.</p></div>
-<p class="porque"><span>Why</span> Skydive pauses before sending or permanently deleting anything, so you can review the action.</p>
+<div class="quem"><span class="tag">You</span><p>Write down what you’ll say to Skydive.</p></div>
+<div class="quem"><span class="tag prog">The program</span><p>It flags prompts that involve money, sending things to other people, deleting, passwords, granting app permissions, or working with web pages or emails. It also shows the risk level.</p></div>
+<p class="porque"><span>Why</span> Skydive pauses before sending or permanently deleting anything so you can review the confirmation prompt yourself.</p>
 </article>
 <article class="passo">
-<header><span class="n">4</span><h3>You talk to Skydive and watch the screen</h3></header>
-<div class="quem"><span class="tag">You</span><p>Use a ready-to-use prompt from the kit or write your own. End with "don't send anything" or "don't delete anything" when it applies, and keep watching the screen. Move the mouse to take back control.</p></div>
-<p class="porque"><span>Why</span> You can see what Skydive is doing and confirm the action while you're watching.</p>
+<header><span class="n">4</span><h3>You talk to Skydive and watch it work</h3></header>
+<div class="quem"><span class="tag">You</span><p>Follow the kit’s setup steps for permissions, closing personal windows, and setting the speed. Use a ready-to-use prompt or write your own. End with "don’t send anything" or "don’t delete anything" if needed. Keep an eye on the screen. Move the mouse to take back control. When you’re done, stop Skydive from listening.</p></div>
+<p class="porque"><span>Why</span> Watching the screen lets you see what Skydive is about to do before you confirm.</p>
 </article>
 </div>
 </div></section>
 
 <section id="jeitos"><div class="wrap">
-<p class="kicker">The 4 parts</p>
-<h2>The four parts of the kit and what they actually show</h2>
-<p class="sub">Each animation shows a real example of what the kit returns. The kit works in Portuguese. Its answers, ready-to-use prompts, and the words it checks for are all in Portuguese. The Skydive figures come from OpenAI’s December 14, 2026 announcement.</p>
+<p class="kicker">The 6 tools</p>
+<h2>The six tools in the kit and what they actually show</h2>
+<p class="sub">Each animation shows what the kit actually returns for an example. The kit uses Portuguese for its results, its ready-to-use prompts, and the words the prompt check looks for. The Skydive numbers come from OpenAI’s December 14, 2026 announcement.</p>
 <div class="jeitos-l">
 <article class="jeito-l">
-<div class="scan c-horas" data-cena="5" data-ms="850"><div class="ctl"><span>Pro 100, 1 hour a day, 5 days</span><button data-btn="" type="button">Pause</button></div>
-<p class="lbl" data-at="1">Pro 100 weekly allowance (OpenAI estimate)</p>
-<div class="dias" data-at="1"><i data-at="2"></i><i data-at="2"></i><i data-at="3"></i><i data-at="3"></i><i data-at="4"></i><b>5 h</b></div>
+<div class="scan c-horas" data-cena="5" data-ms="850"><div class="ctl"><span>Pro 500 at Fastest speed, 1 hour a day for 5 days</span><button data-btn="" type="button">Pause</button></div>
+<p class="lbl" data-at="1">Weekly allowance on Pro 500 at Fastest speed: 2.7 h (OpenAI estimate)</p>
+<div class="dias" data-at="1"><i data-at="2"></i><i data-at="2"></i><i class="fora" data-at="3"></i><i class="fora" data-at="3"></i><i class="fora" data-at="4"></i><span class="teto"></span><b>2.7 h</b></div>
 <p class="linha" data-at="2">Your usage: 1 h a day</p>
-<p class="linha" data-at="4">5 days = <b>5 h</b> · uses <b>100%</b> · <b>0 h</b> left</p>
-<p class="veredito s" data-at="5">This uses up the entire allowance, which you share with ChatGPT and Codex.</p>
+<p class="linha" data-at="4">5 days = <b>5 h</b> · uses <b>185.2%</b> · <b>2.3 h</b> over</p>
+<p class="veredito s" data-at="5">You go over the weekly allowance you share with ChatGPT and Codex.</p>
 </div>
 <div class="jl-txt">
 <p class="num">Part 1</p>
 <h3>The hours calculator</h3>
-<p class="bom">Shows how much of your weekly allowance you’ll use.</p>
-<p>OpenAI estimates about 5 hours a week on Pro 100, 10 on Pro 200, and 25 on Pro 500 if you use your entire allowance for Skydive at standard speed. The kit does the math for your plan and warns you when you’ll use more than half.</p>
-<p class="analogia">Like in everyday life: think of your phone’s data plan. Streaming video is great, but it eats into the same monthly data you use for messaging.</p>
-<ul class="chips"><li>Pro 100: ~5 h</li><li>Pro 200: ~10 h</li><li>Pro 500: ~25 h</li></ul>
+<p class="bom">See how much of your weekly allowance you’ll use.</p>
+<p>OpenAI estimates about 5 hours a week on Pro 100, 10 on Pro 200, and 25 on Pro 500 if you use your full allowance for Skydive at the default speed. At Fastest speed, available only on Pro 500, the same allowance gives you about 2.7 hours. The kit uses your plan and speed to do the math. It warns you when you’re over half your allowance and tells you how many hours you’re over if you exceed it.</p>
+<p class="analogia">Like in everyday life: think of your phone’s data plan. Streaming video uses up the same monthly data you need for messages.</p>
+<ul class="chips"><li>Pro 100: ~5 h</li><li>Pro 200: ~10 h</li><li>Pro 500: ~25 h</li><li>Pro 500 Fastest: ~2.7 h</li></ul>
 </div>
 </article>
 <article class="jeito-l">
 <div class="scan c-decide" data-cena="6" data-ms="750"><div class="ctl"><span>A weekly task in a program with an API</span><button data-btn="" type="button">Pause</button></div>
 <ul class="perg">
-<li data-at="1">Does it have an API, command line, or connector? <em class="sim">yes</em></li>
-<li data-at="2">Does it repeat every week? <em class="sim">yes</em></li>
-<li data-at="3">Does it involve money or sending anything? <em>no</em></li>
+<li data-at="1">Is there an API, terminal, or connector? <em class="sim">yes</em></li>
+<li data-at="2">Will you do it every week? <em class="sim">yes</em></li>
+<li data-at="3">Does it involve money or sending something? <em>no</em></li>
 <li data-at="3">Can you only do it by clicking on the screen? <em>no</em></li>
 <li data-at="4">Do you want to learn by watching? <em>no</em></li>
 </ul>
-<p class="destino" data-at="5">Use CODE</p>
-<p class="linha" data-at="6">The program has an API, so code is faster, costs less, and leaves a record. Write a script once and let it run the task for you.</p>
+<p class="destino" data-at="5">Recommendation: CODE</p>
+<p class="linha" data-at="6">With an API, code is faster, costs less, and leaves a record. For a recurring task, write the script once and let it run on its own.</p>
 </div>
 <div class="jl-txt">
 <p class="num">Part 2</p>
 <h3>The decision tool: Skydive or code?</h3>
-<p class="bom">Tells you whether to use Skydive, use code, or do the task yourself.</p>
-<p>An API lets programs talk to each other. A command-line interface (CLI) lets you type commands. A connector (MCP) links the AI to a service. If any of these are available, use code. Skydive can help when the screen is your only option, like with an older system or a site that can’t export data. It can also help with a one-time task or when you want to learn by watching.</p>
-<p class="analogia">Like in everyday life: you set up autopay for your electric bill. You only go to the payment counter for bills that can’t go on autopay.</p>
+<p class="bom">Find out whether to use Skydive, use code, or do it yourself.</p>
+<p>An API lets programs talk to each other. A terminal (CLI) lets you type commands. A connector (MCP) connects the AI to a service. If any of these are available, use code. Skydive is useful when the screen is your only option, like with an older system or a site that can’t export data. It also works for one-time tasks or when you want to learn by watching.</p>
+<p class="analogia">Like in everyday life: you can put your electric bill on autopay and skip the monthly trip to the payment counter. You still go to the counter for bills you can’t put on autopay.</p>
 <ul class="chips"><li>Code</li><li>Skydive</li><li>Do it yourself</li></ul>
 </div>
 </article>
 <article class="jeito-l">
 <div class="scan c-checa" data-cena="5" data-ms="850"><div class="ctl"><span>Checking a prompt that asks to send and delete emails</span><button data-btn="" type="button">Pause</button></div>
 <p class="pedido-ex" data-at="1">"manda um email para o cliente e apaga os antigos"<small class="trad">typed in Portuguese: "send the client an email and delete the old ones"</small></p>
-<p class="achado" data-at="2"><b>sending</b> read the final text when the AI pauses for review</p>
-<p class="achado" data-at="3"><b>deleting</b> ask the AI to move items to the trash and avoid deleting them permanently</p>
-<p class="achado" data-at="4"><b>web</b> reading emails can expose the AI to hidden instructions (on-screen prompt injection)</p>
+<p class="achado" data-at="2"><b>send</b> read the final text when the AI pauses for review</p>
+<p class="achado" data-at="3"><b>delete</b> ask to move emails to the trash and avoid permanent deletion</p>
+<p class="achado" data-at="4"><b>web</b> hidden text in emails can try to give the AI instructions (on-screen prompt injection)</p>
 <p class="veredito s" data-at="5">Risk: HIGH</p>
 </div>
 <div class="jl-txt">
 <p class="num">Part 3</p>
 <h3>The prompt check</h3>
-<p class="bom">Flags risks in your prompt before you say it.</p>
-<p>It checks for five risks: money, sending things to other people, deleting items, passwords, and reading pages or emails. Pages and emails may contain hidden text that tries to give the AI instructions. That’s called on-screen prompt injection. The check rates the risk as low, medium, or high and reminds you of OpenAI’s safety rules. It looks for Portuguese words, so write your prompt in Portuguese or ask your AI to translate it before you run the check.</p>
-<p class="analogia">Like in everyday life: think of a pilot’s checklist before takeoff. It takes a minute and can catch a mistake before it happens.</p>
-<ul class="chips"><li>5 risks</li><li>risk level</li><li>OpenAI’s rules</li></ul>
+<p class="bom">Spot risks in your prompt before you say it out loud.</p>
+<p>The check looks for six risks: money, sending things to other people, deleting things, passwords, account access (approving an app, connecting an account, or granting permission), and reading pages or emails. Hidden text on a page or in an email can try to give the AI instructions. That’s called on-screen prompt injection. The check rates the risk as low, medium, or high and reminds you of OpenAI’s safety rules. It looks for Portuguese words, so write your prompt in Portuguese or ask your AI to translate it before you check it.</p>
+<p class="analogia">Like in everyday life: think of a pilot’s preflight checklist. It takes a minute and catches mistakes before they cause trouble.</p>
+<ul class="chips"><li>6 risks</li><li>risk level</li><li>OpenAI rules</li></ul>
 </div>
 </article>
 <article class="jeito-l">
 <div class="scan c-pedidos" data-cena="5" data-ms="850"><div class="ctl"><span>Ready-to-use prompts for email</span><button data-btn="" type="button">Pause</button></div>
-<p class="temas" data-at="1"><span>calendar</span><span class="ativo">email</span><span>spreadsheet</span><span>learning</span><span>development</span><span>older system</span></p>
-<p class="fala" data-at="2">"Summarize today’s unread emails in 5 lines, most urgent first."</p>
+<p class="temas" data-at="1"><span>"agenda"</span><span class="ativo">"e-mail"</span><span>"planilha"</span><span>"aprender"</span><span>"dev"</span><span>"sistema antigo"</span><span>"dados"</span><span>"edição por voz"</span><span>"agentes"</span></p>
+<p class="fala" data-at="2">"Summarize today’s unread emails in 5 lines, starting with the most urgent."</p>
 <p class="fala" data-at="3">"Open Ana’s email about the budget and draft a reply. <mark>Don’t send it.</mark>"</p>
 <p class="veredito ok" data-at="5">End sensitive prompts with "don’t send it" or "don’t delete it."</p>
 </div>
 <div class="jl-txt">
 <p class="num">Part 4</p>
 <h3>The ready-to-use prompts</h3>
-<p class="bom">Portuguese prompts you can say or type, grouped by topic.</p>
-<p>There are 11 prompts across 6 topics: calendar, email, spreadsheets, learning a program, software development, and older systems. Each prompt says what you want and sets a limit, like "Draft a reply. Don’t send it."</p>
+<p class="bom">Portuguese prompts to say or type, grouped by topic.</p>
+<p>There are 18 prompts across 9 topics: calendars, email, spreadsheets, learning a program, software development, older systems, data (exporting and organizing numbers), voice-controlled video editing, and agents (giving tasks to Codex or ChatGPT). Each prompt says what you want and where to stop, as in "Draft a reply. Don’t send it."</p>
 <p class="analogia">Like in everyday life: think of a recipe with exact measurements. You can change the seasoning and still start with the right amounts.</p>
-<ul class="chips"><li>6 topics</li><li>11 prompts</li><li>each ends with a limit</li></ul>
+<ul class="chips"><li>9 topics</li><li>18 prompts</li><li>limits at the end</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan c-preparo" data-cena="6" data-ms="800"><div class="ctl"><span>The checklist from start to finish</span><button data-btn="" type="button">Pause</button></div>
+<p class="fase" data-at="1">BEFORE you start</p>
+<p class="item" data-at="2">[✓] macOS permissions: device control and screen recording</p>
+<p class="item" data-at="3">[✓] close anything private, like banking tabs, private chats, and password screens</p>
+<p class="item" data-at="3">[✓] choose a speed · slow down Skydive’s mouse pointer to learn by watching</p>
+<p class="fase" data-at="4">WHILE IT’S RUNNING</p>
+<p class="item" data-at="4">type passwords yourself and read any screen that asks you to approve an app</p>
+<p class="fase" data-at="5">WHEN YOU’RE DONE</p>
+<p class="item alerta" data-at="6">[✓] stop listening with the wave icon. As long as it’s on, it uses your allowance even when you’re silent.</p>
+</div>
+<div class="jl-txt">
+<p class="num">Part 5</p>
+<h3>The checklist</h3>
+<p class="bom">What to do before you start, while it’s running, and when you’re done.</p>
+<p>Before you start, update the app and grant the permissions macOS asks for so Skydive can see and click. Close anything private because it can see your whole screen. Choose a speed and check your prompt. While it’s running, stay in control of passwords and app approvals. When you’re done, stop listening and review the result before you use it.</p>
+<p class="analogia">Like in everyday life: think of getting your home ready for a repair visit. You put away personal items, show the technician where to work, and check the job when it’s done.</p>
+<ul class="chips"><li>6 before you start</li><li>4 while it’s running</li><li>2 when you’re done</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan c-placar" data-cena="6" data-ms="800"><div class="ctl"><span>The scorecard for the 11 tasks shown</span><button data-btn="" type="button">Pause</button></div>
+<p class="barra ok" data-at="1"><b>worked</b><i style="--n:6"></i><em>6</em></p>
+<p class="barra aj" data-at="2"><b>needed help</b><i style="--n:2"></i><em>2</em></p>
+<p class="barra le" data-at="3"><b>slow</b><i style="--n:1"></i><em>1</em></p>
+<p class="barra fa" data-at="4"><b>failed</b><i style="--n:1"></i><em>1</em></p>
+<p class="barra nf" data-at="4"><b>unsupported</b><i style="--n:1"></i><em>1</em></p>
+<p class="linha" data-at="5">It beat the computer in StarCraft 2 on easy and got lost while driving in Cyberpunk.</p>
+<p class="veredito ok" data-at="6">It’s good at clicking, organizing, and teaching on screen. You still handle sign-ins and approvals.</p>
+</div>
+<div class="jl-txt">
+<p class="num">Part 6</p>
+<h3>The scorecard</h3>
+<p class="bom">See what Skydive could and couldn’t do in the published demos.</p>
+<p>OpenAI and people with early access showed 11 tasks during launch week. Spreadsheet work and data exports worked. Skydive needed help finding a scene in the middle of a video. It painted The Starry Night slowly and failed at driving in a 3D game. It responds through actions and text, with no voice replies. The results come from those public demos and give you a sense of what to expect.</p>
+<p class="analogia">Like in everyday life: think of reading reviews from people who’ve already hired a service. Their experiences give you a sense of where it does well and where it struggles.</p>
+<ul class="chips"><li>11 tasks</li><li>6 worked</li><li>results from public demos</li></ul>
 </div>
 </article>
 </div>
 <div class="tabela-wrap">
 <table class="tabela">
-<thead><tr><th></th><th>Calculator</th><th>Decision tool</th><th>Prompt check</th><th>Prompts</th></tr></thead>
+<thead><tr><th></th><th>Hours calculator</th><th>Decision tool</th><th>Prompt check</th><th>Ready-to-use prompts</th><th>Checklist</th><th>Scorecard</th></tr></thead>
 <tbody>
-<tr><th>What it does</th><td>shows if your usage fits your weekly allowance</td><td>helps you choose Skydive, code, or doing it yourself</td><td>spots risks before you speak</td><td>gives you a prompt to start with</td></tr>
-<tr><th>What you enter</th><td>plan, hours per day, and days</td><td>5 yes-or-no answers</td><td>your prompt</td><td>the topic</td></tr>
-<tr><th>What you get</th><td>% of your allowance used and what’s left</td><td>a recommendation and what to watch for</td><td>a level and advice for each risk</td><td>the prompts and the rule</td></tr>
+<tr><th>What it’s for</th><td>see if your usage fits your weekly allowance</td><td>choose Skydive, code, or doing it yourself</td><td>spot risks before you speak</td><td>start with a prompt that works</td><td>start and stop safely</td><td>know what to expect</td></tr>
+<tr><th>What you provide</th><td>plan, hours per day, days</td><td>5 yes-or-no answers</td><td>your prompt</td><td>the topic</td><td>nothing</td><td>an outcome if you want to filter</td></tr>
+<tr><th>What you get</th><td>% of your allowance used and how much is left</td><td>a recommendation and what to watch for</td><td>the level and advice for each risk</td><td>the prompts and the rule</td><td>a checklist for before, during, and after</td><td>the tasks, the totals, and what you can learn from them</td></tr>
 </tbody>
 </table>
 </div>
@@ -507,68 +559,68 @@ body.light .c-checa .achado b{color:#b91c1c}
 <h2>Three questions before you let AI control your screen</h2>
 <div class="questao">
 <h3 class="q-tit"><span>1</span>Can I use Skydive yet?</h3>
-<p class="sub">It depends on your computer, plan, and country. At launch, only some people got access.</p>
+<p class="sub">It depends on your computer, plan, and country. At launch, only some users got access.</p>
 <div class="duas">
 <div class="bloco">
 <h3>Who has access</h3>
 <ul class="lista sim">
-<li><div><strong>Mac with the ChatGPT app</strong><span>Skydive is part of ChatGPT for Mac.</span></div></li>
-<li><div><strong>Pro plans (100, 200, and 500)</strong><span>Outside the European Union, the European Economic Area, the UK, and Switzerland.</span></div></li>
+<li><div><strong>Mac with the ChatGPT app</strong><span>Skydive is available in the ChatGPT app for Mac.</span></div></li>
+<li><div><strong>Pro plans (100, 200, and 500)</strong><span>Available outside the European Union, the EEA, the United Kingdom, and Switzerland.</span></div></li>
 <li><div><strong>Business Premium</strong><span>This plan is for businesses and has no such country restrictions.</span></div></li>
 </ul>
 </div>
 <div class="bloco">
-<h3>Who doesn't have access yet</h3>
+<h3>Who is still waiting</h3>
 <ul class="lista">
-<li><div><strong>Free, Go, and Plus</strong><span>Skydive isn't available on these lower-cost plans.</span></div></li>
-<li><div><strong>Windows</strong><span>OpenAI says it's coming "soon" and hasn't given a date.</span></div></li>
-<li><div><strong>Pro in Europe, the UK, and Switzerland</strong><span>Only Business Premium has access there.</span></div></li>
+<li><div><strong>Free, Go, and Plus</strong><span>Lower-priced plans didn’t get access at launch.</span></div></li>
+<li><div><strong>Windows</strong><span>OpenAI says it’s “coming soon” and hasn’t given a date.</span></div></li>
+<li><div><strong>Pro in Europe, the United Kingdom, and Switzerland</strong><span>Only Business Premium has access there.</span></div></li>
 </ul>
 </div>
 </div>
-<p class="analogia"><b>Like in everyday life:</b> A new product hits a few stores first. Your local store might not carry it yet.</p>
+<p class="analogia"><b>Like in everyday life:</b> A new product goes on sale at a few stores first. It may take a while to reach your store.</p>
 </div>
 <div class="questao">
-<h3 class="q-tit"><span>2</span>How much of my plan's allowance does it use?</h3>
-<p class="sub">Skydive draws from the same allowance you use for ChatGPT and Codex.</p>
+<h3 class="q-tit"><span>2</span>How much of my plan does it use?</h3>
+<p class="sub">Skydive draws from the same pool of hours as ChatGPT and Codex.</p>
 <div class="duas">
 <div class="bloco">
-<h3>What OpenAI published</h3>
-<p>At standard speed, you get about 5 hours a week on Pro 100, 10 on Pro 200, and 25 on Pro 500 if you use your entire allowance on Skydive. OpenAI hasn't published a figure for Business Premium.</p>
+<h3>What OpenAI shared</h3>
+<p>At standard speed, you get about 5 hours a week on Pro 100, 10 on Pro 200, and 25 on Pro 500 if you use all your hours for Skydive. OpenAI hasn’t shared an estimate for Business Premium.</p>
 <p class="medido">OpenAI estimate cited by MacRumors on December 14, 2026.</p>
 </div>
 <div class="bloco">
-<h3>What uses up your allowance</h3>
+<h3>What uses up your hours</h3>
 <ul class="lista">
-<li><div><strong>Listening counts</strong><span>Skydive uses your allowance even when it's just listening to you.</span></div></li>
-<li><div><strong>The fastest speed uses more</strong><span>According to OpenAI, Fastest mode is 26 times faster. It uses up your allowance more quickly.</span></div></li>
-<li><div><strong>Skydive shares its allowance with Codex</strong><span>Time you spend on Skydive leaves less for Codex and ChatGPT.</span></div></li>
+<li><div><strong>Listening counts</strong><span>Time counts even when Skydive is just listening. When you’re done, tap the waveform icon to stop it from listening.</span></div></li>
+<li><div><strong>The fastest speed uses up hours much sooner</strong><span>The fastest speed is available only on Pro 500. OpenAI estimates about 2.7 hours a week at that speed, compared with 25 at standard speed.</span></div></li>
+<li><div><strong>Codex shares the same hours</strong><span>Every hour you use in Skydive leaves you with one less hour for Codex and ChatGPT.</span></div></li>
 </ul>
 </div>
 </div>
-<p class="analogia"><b>Like in everyday life:</b> A taxi meter keeps running at a red light. Even when Skydive is just listening, it still uses your allowance.</p>
+<p class="analogia"><b>Like in everyday life:</b> A taxi meter keeps running at a red light. Your hours count even when Skydive is just listening.</p>
 </div>
 <div class="questao">
 <h3 class="q-tit"><span>3</span>What if it clicks the wrong thing?</h3>
-<p class="sub">OpenAI added safeguards. You still need to watch the screen while Skydive works.</p>
+<p class="sub">OpenAI built in safeguards. Your part is to watch the screen while Skydive works.</p>
 <div class="duas">
 <div class="bloco">
-<h3>OpenAI's safeguards</h3>
+<h3>OpenAI’s safeguards</h3>
 <ul class="lista sim">
 <li><div><strong>Move the mouse</strong><span>to take back control right away.</span></div></li>
-<li><div><strong>Press Esc twice or click the on-screen button</strong><span>to stop the session.</span></div></li>
-<li><div><strong>Pause for review</strong><span>Before sending a message or permanently deleting a file, Skydive gives you a few seconds to review.</span></div></li>
+<li><div><strong>Press Esc twice or click the on-screen button</strong><span>to end the session.</span></div></li>
+<li><div><strong>Pause for review</strong><span>Skydive gives you a few seconds to review what it’s about to do before it sends a message or permanently deletes a file.</span></div></li>
 </ul>
 </div>
 <div class="bloco">
 <h3>What Skydive keeps</h3>
 <ul class="lista">
-<li><div><strong>Doesn't keep</strong><span>screenshots, video, or audio.</span></div></li>
-<li><div><strong>May keep</strong><span>the transcript, a summary of what's on the screen, and a log of its actions if a safety check flags something.</span></div></li>
+<li><div><strong>Doesn’t keep</strong><span>screenshots, video, or audio.</span></div></li>
+<li><div><strong>May keep</strong><span>the transcript, a summary of what was on the screen, and a record of what it did if a safety check flags something.</span></div></li>
 </ul>
 </div>
 </div>
-<p class="analogia"><b>Like in everyday life:</b> A driving school car has a second brake pedal. The student drives, and the instructor is ready to brake.</p>
+<p class="analogia"><b>Like in everyday life:</b> In a driver’s ed car, the student drives and the instructor has a brake pedal ready if needed.</p>
 </div>
 </div></section>
 
@@ -589,7 +641,7 @@ body.light .c-checa .achado b{color:#b91c1c}
 <h3>What the kit can’t promise</h3>
 <ul class="lista">
 <li><div><strong>Use Skydive for you.</strong><span>The kit runs the numbers and does the checks ahead of time. It can’t turn on Skydive or sign in to your account.</span></div></li>
-<li><div><strong>Measure your exact usage limit.</strong><span>The kit uses OpenAI’s estimate. You can see your actual limit in the app.</span></div></li>
+<li><div><strong>Measure your exact allowance.</strong><span>The kit uses OpenAI’s estimate. You can see your actual limit in the app.</span></div></li>
 <li><div><strong>Catch every risk.</strong><span>The check looks for words in Portuguese. A risky prompt can get through if it’s worded differently or written in another language.</span></div></li>
 <li><div><strong>Verify the speed.</strong><span>The 17× and 26× speedups come from OpenAI’s internal tests. We haven’t tested Skydive ourselves.</span></div></li>
 </ul>
@@ -597,26 +649,28 @@ body.light .c-checa .achado b{color:#b91c1c}
 </div>
 </div></section>
 
+
+
 <section id="comecar"><div class="wrap"><div class="col">
 <p class="kicker">In practice</p>
 <h2>To get started, paste this prompt into your AI</h2>
 <ol class="tres">
-<li><p>Open Claude Code or Codex in one of your folders. Codex comes with your ChatGPT plan. Claude Code requires a separate subscription.</p></li>
-<li><p>Paste the prompt. The AI reads the kit and explains in plain language what it can do and where its limits are.</p></li>
-<li><p>Say yes. Then tell the AI which plan you have, how much you expect to use Skydive, and what task you have in mind. Read its suggested approach, how much of your allowance you’d use, and the risks.</p></li>
+<li><p>Open Claude Code or Codex in a folder of your own. Codex comes with your ChatGPT plan. Claude Code requires a separate subscription.</p></li>
+<li><p>Paste the prompt. The AI reads the kit and explains in plain English what it does and what it doesn't do.</p></li>
+<li><p>Say yes. Then share your plan, how much you want to use Skydive, and what you want to do. Read the suggested approach, how much of your allowance you'll use, the risks, and how to prepare.</p></li>
 </ol>
 <div class="pedido">
 <div class="pedido-barra">
-<p>This prompt is for the AI. Just copy it.</p>
+<p>This text is for the AI. Just copy it. You don't need to understand it.</p>
 <button class="btn" id="copiar" type="button">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copy the prompt</span></button>
 </div>
-<pre id="pedidoTxt">Read the https://github.com/inematds/skydive repository, including the README and the skydive folder. Explain in plain language what the kit can do and where its limits are. Wait for me to say yes before installing or changing anything. Once I say yes, download the kit to one of my folders, run the tests, and show me that they passed. Then ask which ChatGPT plan I have, how many hours a day I plan to use Skydive, and how many days a week I’ll use it. Tell me how much of my weekly allowance that would use. For each task I describe, ask me the five questions from the kit’s decision tool. Tell me whether Skydive should handle it, whether to use code, or whether I should do it myself. Use the kit to check the prompt I plan to say out loud. At the end, show me the ready-to-use prompts for that topic.</pre>
+<pre id="pedidoTxt">Read the https://github.com/inematds/skydive repository, including the README and the skydive folder. Explain in plain English what the kit does and what it doesn't do. Wait for me to say yes before you install or change anything. Once I say yes, download the kit into a folder of my own, run the tests, and show me that they passed. Then ask which ChatGPT plan I have, how many hours per day I plan to use Skydive, and how many days per week. Tell me how much of my weekly allowance that would use. For each task I describe, ask me the five questions from the decision tool. Tell me whether Skydive should handle it, whether it should be done with code, or whether I should do it myself. Use the kit to check the prompt I plan to say out loud. Finally, show me the ready-to-use prompts for that type of task, the kit's prep checklist, and the results showing what worked in the published demos.</pre>
 </div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
 <div class="cartoes3">
-<div class="bloco"><h3>Just want to learn about it?</h3><p class="mut">You can learn about it right here. For the Skydive numbers, see the <a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener">OpenAI announcement</a>.</p></div>
-<div class="bloco"><h3>Where can I download it?</h3><p class="mut">The kit comes as a folder of Python files. You can download it from <a href="https://github.com/inematds/skydive" target="_blank" rel="noopener">github.com/inematds/skydive</a>.</p></div>
+<div class="bloco"><h3>Just curious how it works?</h3><p class="mut">This page gives you what you need without installing anything. You'll find the Skydive numbers in the <a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener">OpenAI announcement</a>.</p></div>
+<div class="bloco"><h3>Where can I download it?</h3><p class="mut">The kit comes as a folder of Python files and has no installer. Find it at <a href="https://github.com/inematds/skydive" target="_blank" rel="noopener">github.com/inematds/skydive</a>.</p></div>
 <div class="bloco"><h3>Are you technical?</h3><p class="mut">The commands and files are in the <a href="https://github.com/inematds/skydive/blob/main/README.en.md" target="_blank" rel="noopener">README</a>. To build it from scratch, see the <a href="https://github.com/inematds/skydive/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
 </div>
 </div></div></section>
@@ -627,34 +681,36 @@ body.light .c-checa .achado b{color:#b91c1c}
 
 <section id="prova"><div class="wrap">
 <p class="kicker">Measured</p>
-<h2>The numbers from the launch and the kit</h2>
+<h2>The launch numbers and the kit’s test results</h2>
 <div class="numeros">
-<div class="numero"><b>17×</b><span>as fast at reading the screen and clicking as the previous computer use system at default speed, according to OpenAI’s internal testing.</span></div>
-<div class="numero"><b>26×</b><span>as fast at the Fastest setting, according to OpenAI’s internal testing.</span></div>
-<div class="numero"><b>11 → 2 min</b><span>average time per task on OSWorld 2.1, a public test of how well AI uses a computer. OpenAI reported similar accuracy.</span></div>
-<div class="numero"><b>17 out of 17</b><span>automated kit tests passed on December 15, 2026. They cover hours, decision logic, checks, prompts, and commands.</span></div>
+<div class="numero"><b>17×</b><span>faster at reading the screen and clicking than the previous computer use tool at the default speed, according to an internal OpenAI test.</span></div>
+<div class="numero"><b>26×</b><span>faster at the top speed, called Fastest, in the same test.</span></div>
+<div class="numero"><b>11 → 2 min</b><span>average time per task in OSWorld 2.1, a public test of how well AI uses a computer. Accuracy was similar, according to OpenAI.</span></div>
+<div class="numero"><b>6 of 11</b><span>tasks worked in demos released during launch week. 2 needed help, 1 was slow, 1 failed, and 1 was beyond what Skydive can do. We did not run these tests.</span></div>
+<div class="numero"><b>29 of 29</b><span>automated kit tests passed on December 15, 2026. They covered hours (with Fastest), decision-making, checks, prompts, setup, the scoreboard, and commands.</span></div>
 </div>
-<p class="sub fonte">Sources published December 14, 2026 include <a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener">OpenAI’s Meet Skydive announcement</a>, its developer community post, and coverage from MacRumors and SiliconANGLE. The speed figures come from OpenAI’s own testing. We didn’t test Skydive ourselves. The kit’s tests are in the repository’s testes folder.</p>
+<p class="sub fonte">Sources include <a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener">OpenAI’s Meet Skydive announcement</a>, its developer community post, and coverage from MacRumors and SiliconANGLE, all dated December 14, 2026. They also include launch-week demos from OpenAI and people with early access. The speed figures come from OpenAI’s own tests. We did not test Skydive. The kit’s tests are in the repository’s testes folder.</p>
 </div></section>
 
 <section id="perguntas"><div class="wrap"><div class="col">
 <p class="kicker">Questions</p>
 <h2>Questions before you get started</h2>
 <div class="faq">
-<details><summary>Do I need to know how to code?</summary><p>No. Your AI runs the kit and talks with you in your language. If you just want to see the numbers, they're right here on this page.</p></details>
+<details><summary>Do I need to know how to code?</summary><p>No. Your AI runs the kit and talks with you in your language. If you just want to see the numbers, they’re right here on this page.</p></details>
 <details><summary>Does the kit use Skydive or my account?</summary><p>No. It runs offline on your computer. It only runs calculations and checks using the numbers OpenAI published.</p></details>
-<details><summary>I have Plus. Can I use Skydive?</summary><p>At launch, Skydive was only available on Pro and Business Premium. You can use the kit to get ready. The calculator tells you that Plus doesn't include access.</p></details>
-<details><summary>Does it work on Windows?</summary><p>Skydive doesn't work on Windows yet. OpenAI says it's coming soon and hasn't given a date. The kit runs on any computer with Python.</p></details>
-<details><summary>Does Skydive record my screen?</summary><p>OpenAI says Skydive doesn't store screenshots, video, or audio. If a safety check flags something, it may keep the transcript, a summary of what was on your screen, and a log of its actions.</p></details>
-<details><summary>When is code a better choice than Skydive?</summary><p>Code is a better choice when the program has an API, a command-line tool, or a connector, especially for tasks you do over and over. Write a script once and it can run on its own without using up your plan's hours. The decision tool helps you do the math.</p></details>
+<details><summary>I have Plus. Can I use Skydive?</summary><p>At launch, only Pro and Business Premium users had access. You can use the kit to get ready, and the calculator tells you that Plus doesn’t include access.</p></details>
+<details><summary>Does it work on Windows?</summary><p>Skydive isn’t available on Windows yet. OpenAI says it’s coming “soon” and hasn’t given a date. The kit runs on any computer with Python.</p></details>
+<details><summary>Does Skydive record my screen?</summary><p>OpenAI says Skydive doesn’t save screenshots, video, or audio. It may keep the transcript, a summary of what was on screen, and a log of its actions if a safety check flags something.</p></details>
+<details><summary>What can it actually do today?</summary><p>In the published demos, it did well at working with spreadsheets, exporting data, showing where to click in an app, and editing video using voice commands. It struggled with fast 3D motion and needed help finding a scene in a video. It stopped at sign-in and permission screens, which you handle yourself. The kit’s scorecard lists all 11 tasks.</p></details>
+<details><summary>When is it better to use code than Skydive?</summary><p>Code is a good choice when the app has an API, a command-line tool, or a connector, especially if you do the task often. You write the script once and it runs on its own without using any of your plan’s hours. The decision tool helps you weigh the options.</p></details>
 </div>
 </div></div></section>
 
 <section class="fecho"><div class="wrap">
 <h2>What everyday task would you let Skydive do while you watch?</h2>
-<p>This kit is free to use online at inema.club. It includes a calculator, a decision tool, a checker, and ready-to-use prompts. Skydive is from OpenAI and requires a paid plan.</p>
+<p>This kit is free to use right in your browser at inema.club. It includes the calculator, decision tool, prompt check, ready-to-use prompts, setup, and scorecard. OpenAI’s Skydive requires a paid plan.</p>
 <div class="cta"><a class="btn" href="#comecar">Copy the prompt and get started</a></div>
-<p class="tresv"><a href="https://github.com/inematds/skydive/blob/main/README.en.md" target="_blank" rel="noopener">The commands (README)</a><a href="https://github.com/inematds/skydive/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Build from scratch (playbook)</a><a href="https://github.com/inematds/skydive" target="_blank" rel="noopener">The kit on GitHub</a></p>
+<p class="tresv"><a href="https://github.com/inematds/skydive/blob/main/README.en.md" target="_blank" rel="noopener">Commands (README)</a><a href="https://github.com/inematds/skydive/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Build from scratch (playbook)</a><a href="https://github.com/inematds/skydive" target="_blank" rel="noopener">The kit on GitHub</a></p>
 </div></section>
 
 </main>

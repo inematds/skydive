@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skydive va a cambiarlo todo otra vez — qué es y un kit para sacarle provecho</title>
-<meta name="description" content="Skydive, de ChatGPT para Mac, ve tu pantalla en tiempo real y hace clic mientras hablas. El kit gratis calcula las horas, te ayuda a elegir entre Skydive y el código, y revisa la instrucción.">
+<title>Skydive va a cambiarlo todo otra vez. Qué es y cómo aprovecharlo con el kit</title>
+<meta name="description" content="Skydive, de ChatGPT para Mac, ve tu pantalla en tiempo real y hace clic mientras hablas. El kit gratis calcula las horas, te ayuda a elegir entre Skydive y código, y revisa la instrucción.">
 <meta property="og:title" content="Skydive va a cambiarlo todo otra vez: ChatGPT ve tu pantalla y hace clic mientras hablas">
-<meta property="og:description" content="Qué es Skydive, cuál es su mayor ventaja, qué límites tiene y cómo sacarle provecho con un kit. El kit es gratis en inema.club.">
+<meta property="og:description" content="Qué es Skydive, cuál es su mayor ventaja, qué límites tiene y cómo aprovecharlo con el kit. El kit es gratis en inema.club.">
 <meta property="og:image" content="https://inematds.github.io/skydive/guia/assets/banner-es.jpg">
 <link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/skydive/guia/">
 <link rel="alternate" hreflang="en" href="https://inematds.github.io/skydive/guia/en/">
@@ -280,6 +280,17 @@
   .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
 
 /* só as cenas deste guia */
+.c-horas .dias i.fora{background:#ef4444}
+.c-horas .dias .teto{position:absolute;left:calc(54% + 2px);top:-4px;bottom:-4px;border-left:2px dashed var(--txt)}
+.c-preparo .fase{margin:10px 0 4px;font:800 .75rem Sora,sans-serif;letter-spacing:.08em;color:var(--amb)}
+.c-preparo .item{margin:4px 0;font-size:.86rem}
+.c-preparo .item.alerta{color:var(--amb)}
+.c-placar .barra{display:grid;grid-template-columns:6.5em 1fr 1.6em;align-items:center;gap:8px;margin:6px 0;font-size:.85rem}
+.c-placar .barra b{font:700 .8rem Sora,sans-serif}
+.c-placar .barra i{display:block;height:14px;border-radius:6px;width:calc(var(--n) * 16%);background:var(--mut)}
+.c-placar .barra.ok i{background:#22c55e}.c-placar .barra.aj i{background:var(--amb)}.c-placar .barra.le i{background:#38bdf8}
+.c-placar .barra.fa i{background:#ef4444}.c-placar .barra.nf i{background:var(--line)}
+.c-placar .barra em{font-style:normal;font:700 .85rem Sora,sans-serif}
 .scan .lbl{margin:0 0 6px;font:600 .8rem Inter,sans-serif;color:var(--mut)}
 .scan .linha{margin:8px 0;font-size:.95rem}
 .scan .veredito{margin-top:12px;font:700 .9rem Sora,sans-serif;padding:8px 10px;border-radius:10px}
@@ -318,7 +329,7 @@ body.light .c-checa .achado b{color:#b91c1c}
     <span class="sep" aria-hidden="true">-</span>
     <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
   </span>
-  <nav class="menu" aria-label="Secciones"><a href="#jeitos">Las 4 piezas</a><a href="#importantes">Preguntas</a><a href="#comecar">En la práctica</a><a href="#prova">Medido</a></nav>
+  <nav class="menu" aria-label="Secciones"><a href="#jeitos">Las 6 piezas</a><a href="#importantes">Preguntas</a><a href="#comecar">En la práctica</a><a href="#prova">Medido</a></nav>
   <span class="lang" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a class="on" aria-current="true" href="./">ES</a></span>
 </div></div>
 
@@ -328,38 +339,40 @@ body.light .c-checa .achado b{color:#b91c1c}
 <span class="marcao"><span class="nm">SKYDIVE</span> <span class="esp">Skydive va a cambiarlo todo otra vez</span></span><span class="vh">: </span>
 <span class="manchete"><span class="l">ChatGPT ve tu pantalla.</span> <span class="l">Hace clic mientras hablas.</span> <span class="l"><em>El kit dice si conviene.</em></span></span>
 </h1>
-<p class="lead">Skydive es un nuevo modo de ChatGPT para Mac. Ve tu pantalla en tiempo real y actúa mientras hablas. Usa las horas del mismo plan que comparten ChatGPT y Codex. El kit gratis te muestra cuánto cuesta, cuándo conviene y qué revisar antes.</p>
+<p class="lead">Skydive es un nuevo modo de ChatGPT para Mac. Ve tu pantalla en tiempo real y actúa mientras hablas. Usa las horas del mismo plan que comparten ChatGPT y Codex. El kit gratis te muestra cuánto cuesta, cuándo conviene usarlo y qué revisar antes.</p>
 </div>
-<figure class="f2"><img alt="Banner: Skydive va a cambiarlo todo otra vez, con una MacBook y ondas de voz que se convierten en un cursor" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
+<figure class="f2"><img alt="Banner con el texto «Skydive lo cambiará todo otra vez», un MacBook y ondas de voz que se convierten en un cursor" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
 <div class="h-bot">
 <div class="cta">
 <a class="btn" href="#comecar">Copiar la instrucción y empezar</a>
-<a class="btn ghost" href="#jeitos">Ver las 4 partes del kit</a>
+<a class="btn ghost" href="#jeitos">Ver las 6 piezas del kit</a>
 </div>
 <ul class="fatos">
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>El kit es gratis y funciona en tu computadora. Skydive es de OpenAI y requiere un plan de pago.</span></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Para Skydive necesitas una Mac y un plan Pro o Business Premium. Para el kit necesitas Python.</span></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>El kit pasó 17 pruebas automáticas. Las cifras de Skydive son de OpenAI.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Para usar Skydive necesitas una Mac y un plan Pro o Business Premium. Para usar el kit necesitas Python.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>El kit pasó 29 pruebas automatizadas. Las cifras de Skydive vienen de OpenAI.</span></li>
 </ul>
 </div>
-<figure class="f1"><img alt="Una MacBook en un estudio, con un cursor que se mueve solo y ondas de voz que entran en la pantalla" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+<figure class="f1"><img alt="Un MacBook en un estudio, con un cursor que se mueve solo y ondas de voz que entran en la pantalla" height="733" src="../assets/hero.jpg" width="1100"/></figure>
 </div></header>
 
 <main>
 
 <section id="resumo"><div class="wrap"><div class="col">
 <p class="kicker">En una frase</p>
-<p class="frase"><strong>Quieres que la IA use tu computadora sin agotar las horas del plan ni enviar o borrar algo por error.</strong> Este kit gratuito incluye cuatro herramientas:</p>
+<p class="frase"><strong>Quieres que la IA use tu computadora sin agotar las horas de tu plan y sin que envíe o borre algo por error.</strong> Este kit gratuito trae seis herramientas:</p>
 <ul class="tres-j">
-<li>la calculadora de horas: cuánto de tu límite semanal consumes;</li>
-<li>la ayuda para decidir: si conviene hacer la tarea con Skydive, con código o por tu cuenta;</li>
-<li>la revisión de la instrucción: qué riesgos hay en lo que le vas a pedir a la IA;</li>
-<li>las instrucciones listas para usar, en portugués y por tema.</li>
+<li>la calculadora de horas: cuánto gastas de las horas que tienes por semana;</li>
+<li>el selector de ruta: te ayuda a decidir si conviene usar Skydive, usar código o hacer la tarea por tu cuenta;</li>
+<li>la revisión de la instrucción: detecta riesgos en lo que le vas a decir a la IA;</li>
+<li>las instrucciones listas para usar en portugués, organizadas por tema;</li>
+<li>la guía de preparación: qué hacer antes de activar Skydive, mientras lo usas y al terminar;</li>
+<li>el resumen de resultados: qué salió bien y qué salió mal en las demostraciones publicadas.</li>
 </ul>
-<p class="mut">El kit no activa Skydive ni accede a tu cuenta. Hace los cálculos y las revisiones de antemano con los datos que publicó OpenAI.</p>
+<p class="mut">El kit no activa Skydive ni accede a tu cuenta. Hace los cálculos y las revisiones de antemano con las cifras que publicó OpenAI.</p>
 <h2 style="margin-top:44px">Qué es Skydive</h2>
-<p class="sub">Es un modo nuevo de ChatGPT para Mac. Hasta ahora, la IA usaba la computadora así: hacía una captura de pantalla, pensaba, hacía clic y tomaba otra captura. Skydive ve tu pantalla en vivo y escucha tu voz al mismo tiempo. Empieza a actuar mientras hablas: hace clic, escribe, navega y dibuja en la pantalla para mostrarte dónde está.</p>
-<p class="analogia"><b>Como en el día a día:</b> con el modo anterior, era como mandarle fotos del problema a un amigo y esperar a que respondiera a cada una. Con Skydive, es como tener a ese amigo sentado a tu lado, mirando la pantalla contigo y tomando el mouse mientras le explicas.</p>
+<p class="sub">Es un modo nuevo de ChatGPT para Mac. Hasta ahora, cuando la IA usaba la computadora, hacía una captura de pantalla, pensaba, hacía clic y volvía a capturar la pantalla. Con Skydive, la IA ve tu pantalla en vivo y escucha tu voz al mismo tiempo. Empieza a actuar mientras hablas: hace clic, escribe, navega y dibuja en la pantalla para mostrarte dónde está.</p>
+<p class="analogia"><b>Como en el día a día:</b> el modo anterior era como mandarle fotos del problema a un amigo y esperar su respuesta a cada foto. Con Skydive, es como si tu amigo se sentara a tu lado, mirara la pantalla contigo y tomara el mouse mientras le explicas.</p>
 </div></div></section>
 
 <section id="quem"><div class="wrap">
@@ -368,135 +381,174 @@ body.light .c-checa .achado b{color:#b91c1c}
 <div class="publicos">
 <article class="pub"><img alt="Un profesional le habla a su MacBook mientras el cursor se mueve solo" class="quem-img" height="507" loading="lazy" src="../assets/quem-pro.jpg" width="760"/>
 <h3>Ya pagas ChatGPT Pro y usas Mac</h3>
-<p>Quieres probar Skydive sin enterarte el miércoles de que agotaste tu cupo semanal y ya no puedes usar Codex ni ChatGPT.</p>
-<p class="usa">Usa la calculadora de horas y las instrucciones listas para usar</p></article>
-<article class="pub"><img alt="Un asistente mira un sistema antiguo con muchos campos y datos por copiar" class="quem-img" height="507" loading="lazy" src="../assets/quem-escritorio.jpg" width="760"/>
-<h3>Trabajas con un sistema que solo puedes manejar desde la pantalla</h3>
-<p>Un sistema antiguo de la empresa, un sitio sin botón para exportar o datos que tienes que copiar de una ventana a una hoja de cálculo. Quieres saber cuándo conviene dejar que la IA haga clic por ti.</p>
-<p class="usa">Usa la herramienta de decisión y la revisión de la instrucción</p></article>
-<article class="pub"><img alt="Un desarrollador compara el código en pantalla con una aplicación abierta" class="quem-img" height="507" loading="lazy" src="../assets/quem-dev.jpg" width="760"/>
+<p>Quieres probar Skydive sin llevarte la sorpresa de quedarte sin acceso a Codex y ChatGPT el miércoles porque agotaste tu cuota semanal.</p>
+<p class="usa">Usa la calculadora de horas, la preparación y el marcador</p></article>
+<article class="pub"><img alt="Un asistente frente a un sistema antiguo lleno de campos, con datos para copiar" class="quem-img" height="507" loading="lazy" src="../assets/quem-escritorio.jpg" width="760"/>
+<h3>Trabajas con un sistema que solo puedes usar desde su pantalla</h3>
+<p>Un sistema antiguo de la empresa, un sitio sin botón para exportar o datos que tienes que copiar de una ventana a una hoja de cálculo. Quieres saber cuándo te conviene dejar que la IA haga clic por ti.</p>
+<p class="usa">Usa el asistente para decidir, la revisión de instrucciones y las instrucciones listas para usar</p></article>
+<article class="pub"><img alt="Un desarrollador compara una pantalla de código con una aplicación abierta" class="quem-img" height="507" loading="lazy" src="../assets/quem-dev.jpg" width="760"/>
 <h3>Ya automatizas tareas con código</h3>
-<p>Usas APIs, la terminal y agentes. Quieres distinguir qué tareas seguir automatizando con código y cuáles solo puede resolver Skydive. Así ahorras horas del plan en tareas que un script hace mejor.</p>
-<p class="usa">Usa la herramienta de decisión</p></article>
+<p>Usas API, terminal y agentes. Quieres saber qué conviene seguir haciendo con código y qué solo puede resolver Skydive, sin gastar horas de tu plan en tareas que un script hace mejor.</p>
+<p class="usa">Usa el asistente para decidir</p></article>
 </div>
 </div></section>
 
 <section id="passos"><div class="wrap">
-<figure class="largo topo-sec"><img alt="Banner: Skydive volverá a cambiarlo todo, con seis tarjetas: video en vivo de la pantalla, actúa mientras hablas, horas del plan, Skydive o código, revisión de la instrucción e instrucciones listas para usar" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
+<figure class="largo topo-sec"><img alt="Banner: Skydive lo cambiará todo otra vez, con seis tarjetas: video en vivo de tu pantalla, actúa mientras hablas, cuota semanal, Skydive o código, revisión de la instrucción e instrucciones listas" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
 <hr class="risco"/>
 <p class="kicker">Cómo funciona</p>
-<h2>De «quiero probarlo» a poner Skydive a trabajar en 4 pasos</h2>
-<p class="sub">Los tres primeros se hacen antes de abrir Skydive y solo te llevan unos minutos con tu IA.</p>
+<h2>De "quiero probarlo" a Skydive en acción en 4 pasos</h2>
+<p class="sub">Los tres primeros pasos se hacen antes de abrir Skydive y te toman pocos minutos con tu IA.</p>
 <div class="passos">
 <article class="passo">
 <header><span class="n">1</span><h3>Explica la tarea</h3></header>
-<div class="quem"><span class="tag">Tú</span><p>Di qué quieres hacer y responde cinco preguntas de sí o no: ¿hay otra forma de controlar el programa, como una API? ¿Vas a repetir la tarea cada semana? ¿Implica gastar dinero, enviar o borrar algo? ¿Solo se puede hacer con clics? ¿Quieres aprender viendo cómo se hace?</p></div>
-<div class="quem"><span class="tag ia">La IA</span><p>Usa el kit para decirte qué conviene: usar Skydive, usar código o hacerlo por tu cuenta.</p></div>
-<p class="porque"><span>Por qué</span> Si se puede hacer con código, es más rápido, cuesta menos y queda un registro de lo que se hizo.</p>
+<div class="quem"><span class="tag">Tú</span><p>Di qué quieres hacer y responde cinco preguntas de sí o no: ¿Se puede controlar el programa de otra forma, por ejemplo, con una API? ¿Vas a repetir la tarea cada semana? ¿Implica dinero, enviar o borrar algo? ¿Solo se puede hacer con clics? ¿Quieres aprender viendo cómo se hace?</p></div>
+<div class="quem"><span class="tag ia">La IA</span><p>Usa el selector de ruta del kit y te dice cómo hacerlo: con Skydive, con código o por tu cuenta.</p></div>
+<p class="porque"><span>Por qué</span> Si se puede hacer con código, sale más rápido, cuesta menos y queda un registro de lo que se hizo.</p>
 </article>
 <article class="passo">
 <header><span class="n">2</span><h3>El kit calcula las horas</h3></header>
-<div class="quem"><span class="tag prog">El programa</span><p>Según tu plan y el tiempo que piensas usar Skydive cada día, te muestra qué porcentaje de las horas semanales gastarás y cuánto te quedará.</p></div>
-<p class="porque"><span>Por qué</span> El límite de horas se comparte con ChatGPT y Codex. El tiempo en que Skydive solo escucha también cuenta.</p>
+<div class="quem"><span class="tag prog">El programa</span><p>Según tu plan y el tiempo que piensas usar Skydive cada día, te muestra qué porcentaje de la cuota semanal consumes y cuánto te queda.</p></div>
+<p class="porque"><span>Por qué</span> Skydive comparte la cuota con ChatGPT y Codex. El tiempo en que solo escucha también cuenta.</p>
 </article>
 <article class="passo">
 <header><span class="n">3</span><h3>El kit revisa la instrucción</h3></header>
-<div class="quem"><span class="tag">Tú</span><p>Escribe lo que vas a decirle a Skydive.</p></div>
-<div class="quem"><span class="tag prog">El programa</span><p>Detecta si la instrucción implica manejar dinero, enviar algo a otras personas, borrar algo o usar contraseñas, páginas web o correos. Luego te indica el nivel de riesgo.</p></div>
-<p class="porque"><span>Por qué</span> Skydive se detiene antes de enviar o borrar algo de forma definitiva. En ese momento, te toca revisar lo que va a hacer.</p>
+<div class="quem"><span class="tag">Tú</span><p>Escribe lo que le vas a decir a Skydive.</p></div>
+<div class="quem"><span class="tag prog">El programa</span><p>Te dice si la instrucción implica manejar dinero, enviar algo a otras personas, borrar algo, usar contraseñas, autorizar apps o interactuar con páginas y correos. También indica el nivel de riesgo.</p></div>
+<p class="porque"><span>Por qué</span> Skydive se detiene antes de enviar algo o borrarlo para siempre. Te toca revisar el aviso.</p>
 </article>
 <article class="passo">
-<header><span class="n">4</span><h3>Habla con Skydive mientras miras la pantalla</h3></header>
-<div class="quem"><span class="tag">Tú</span><p>Usa una instrucción del kit o una que hayas escrito. Si hace falta, termina diciendo «no envíes nada» o «no borres nada». Sigue mirando la pantalla. Si mueves el mouse, recuperas el control.</p></div>
-<p class="porque"><span>Por qué</span> Así puedes ver lo que va a hacer y confirmarlo antes de que lo haga.</p>
+<header><span class="n">4</span><h3>Habla con Skydive sin perder de vista la pantalla</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Sigue los pasos de preparación del kit para revisar los permisos, cerrar las ventanas personales y ajustar la velocidad. Usa una instrucción lista para usar o una propia. Termina con "no envíes nada" o "no borres nada", según corresponda, y mantén la vista en la pantalla. Si mueves el mouse, recuperas el control. Cuando termines, desactiva la escucha.</p></div>
+<p class="porque"><span>Por qué</span> Puedes revisar lo que ves en pantalla antes de confirmar. Así sabes en el momento qué hizo Skydive.</p>
 </article>
 </div>
 </div></section>
 
 <section id="jeitos"><div class="wrap">
-<p class="kicker">Las 4 piezas</p>
-<h2>Las cuatro piezas del kit y sus respuestas reales</h2>
-<p class="sub">Cada animación muestra cómo responde el kit en un ejemplo real. El kit funciona en portugués. Las respuestas, las instrucciones listas para usar y las palabras que busca la revisión están en ese idioma. Las cifras de Skydive vienen del anuncio de OpenAI del 14 de diciembre de 2026.</p>
+<p class="kicker">Las 6 piezas</p>
+<h2>Las seis piezas del kit y sus respuestas reales</h2>
+<p class="sub">Cada animación muestra cómo responde el kit en un caso real. El kit funciona en portugués. Las respuestas, las instrucciones listas para usar y las palabras que busca la revisión están en ese idioma. Las cifras de Skydive vienen del anuncio de OpenAI del 14 de diciembre de 2026.</p>
 <div class="jeitos-l">
 <article class="jeito-l">
-<div class="scan c-horas" data-cena="5" data-ms="850"><div class="ctl"><span>Pro 100, 1 hora al día, 5 días</span><button data-btn="" type="button">Pausar</button></div>
-<p class="lbl" data-at="1">Cuota semanal de Pro 100 (estimación de OpenAI)</p>
-<div class="dias" data-at="1"><i data-at="2"></i><i data-at="2"></i><i data-at="3"></i><i data-at="3"></i><i data-at="4"></i><b>5 h</b></div>
-<p class="linha" data-at="2">Usas 1 h al día</p>
-<p class="linha" data-at="4">5 días = <b>5 h</b> · gastas el <b>100%</b> · te quedan <b>0 h</b></p>
-<p class="veredito s" data-at="5">Agotas toda la cuota, que también comparten ChatGPT y Codex.</p>
+<div class="scan c-horas" data-cena="5" data-ms="850"><div class="ctl"><span>Pro 500 a velocidad máxima, 1 hora al día, 5 días</span><button data-btn="" type="button">Pausar</button></div>
+<p class="lbl" data-at="1">Cupo semanal de Pro 500 a velocidad máxima: 2,7 h (estimación de OpenAI)</p>
+<div class="dias" data-at="1"><i data-at="2"></i><i data-at="2"></i><i class="fora" data-at="3"></i><i class="fora" data-at="3"></i><i class="fora" data-at="4"></i><span class="teto"></span><b>2,7 h</b></div>
+<p class="linha" data-at="2">Tu uso: 1 h al día</p>
+<p class="linha" data-at="4">5 días = <b>5 h</b> · consumes el <b>185,2%</b> · te faltan <b>2,3 h</b></p>
+<p class="veredito s" data-at="5">Superas la cuota semanal, que compartes con ChatGPT y Codex.</p>
 </div>
 <div class="jl-txt">
 <p class="num">Pieza 1</p>
 <h3>La calculadora de horas</h3>
-<p class="bom">Te muestra cuánto gastas de tu cuota semanal.</p>
-<p>OpenAI calcula unas 5 horas por semana con Pro 100, 10 con Pro 200 y 25 con Pro 500 si usas toda la cuota en Skydive a la velocidad estándar. El kit hace la cuenta según tu plan y te avisa si pasas de la mitad.</p>
-<p class="analogia">Como en el día a día: piensa en tu plan de datos del celular. Ver videos consume los mismos datos del mes que usas para enviar mensajes.</p>
-<ul class="chips"><li>Pro 100: ~5 h</li><li>Pro 200: ~10 h</li><li>Pro 500: ~25 h</li></ul>
+<p class="bom">Muestra cuánto de tu cuota semanal consumes.</p>
+<p>OpenAI estima unas 5 horas semanales con Pro 100, 10 con Pro 200 y 25 con Pro 500 si usas toda la cuota en Skydive a velocidad estándar. A velocidad máxima, disponible solo con Pro 500, la misma cuota alcanza para unas 2,7 horas. El kit hace el cálculo según tu plan y la velocidad. Te avisa si pasas de la mitad y, si superas la cuota, te dice cuántas horas te faltan.</p>
+<p class="analogia">Como en el día a día: piensa en el plan de datos del celular. Ver videos está muy bien, pero consume los mismos datos del mes que usas para mandar mensajes.</p>
+<ul class="chips"><li>Pro 100: ~5 h</li><li>Pro 200: ~10 h</li><li>Pro 500: ~25 h</li><li>Pro 500 a velocidad máxima: ~2,7 h</li></ul>
 </div>
 </article>
 <article class="jeito-l">
 <div class="scan c-decide" data-cena="6" data-ms="750"><div class="ctl"><span>Una tarea semanal en un programa con API</span><button data-btn="" type="button">Pausar</button></div>
 <ul class="perg">
-<li data-at="1">¿Tiene API, terminal o conector? <em class="sim">sí</em></li>
+<li data-at="1">¿Hay una API, una terminal o un conector? <em class="sim">sí</em></li>
 <li data-at="2">¿Se repite cada semana? <em class="sim">sí</em></li>
-<li data-at="3">¿Implica dinero o algún envío? <em>no</em></li>
+<li data-at="3">¿Implica mover dinero o enviar algo? <em>no</em></li>
 <li data-at="3">¿Solo se puede hacer con clics en la pantalla? <em>no</em></li>
 <li data-at="4">¿Quieres aprender viendo cómo se hace? <em>no</em></li>
 </ul>
-<p class="destino" data-at="5">Opción recomendada: CÓDIGO</p>
-<p class="linha" data-at="6">Hay una API, así que el código es más rápido, cuesta menos y deja un registro. Si la tarea se repite, escribes el script una vez y luego se ejecuta solo.</p>
+<p class="destino" data-at="5">Ruta: CÓDIGO</p>
+<p class="linha" data-at="6">Hay una API. Con código es más rápido, cuesta menos y queda un registro. Si la tarea se repite, escribes el script una vez y se ejecuta solo.</p>
 </div>
 <div class="jl-txt">
 <p class="num">Pieza 2</p>
-<h3>El selector de método: ¿Skydive o código?</h3>
-<p class="bom">Te dice si conviene usar Skydive, usar código o hacerlo por tu cuenta.</p>
-<p>Una API permite que dos programas se comuniquen. La terminal (CLI) te permite dar órdenes por escrito. Un conector (MCP) vincula la IA con un servicio. Si tienes alguna de estas opciones, conviene usar código. Skydive sirve cuando solo puedes usar la pantalla, por ejemplo, con un sistema antiguo o un sitio que no permite exportar datos. También sirve para tareas de una sola vez o cuando quieres aprender viendo cómo se hace.</p>
-<p class="analogia">Como en el día a día: con el débito automático pagas la luz sin ir a la caja cada mes. Vas a la caja cuando no puedes activar el débito automático.</p>
+<h3>El selector de ruta: ¿Skydive o código?</h3>
+<p class="bom">Te dice si conviene usar Skydive, escribir código o hacerlo por tu cuenta.</p>
+<p>Una API permite que un programa se comunique con otro. La terminal (CLI) sirve para escribir comandos. El conector (MCP) conecta la IA con un servicio. Si tienes alguna de estas opciones, conviene usar código. Skydive sirve cuando solo puedes trabajar desde la pantalla, por ejemplo, en un sistema antiguo o un sitio que no permite exportar. También sirve para tareas puntuales o para aprender viendo cómo se hacen.</p>
+<p class="analogia">Como en el día a día: puedes poner la cuenta de luz en débito automático y ahorrarte el viaje a la caja cada mes. La caja queda para los pagos que no puedes automatizar.</p>
 <ul class="chips"><li>Código</li><li>Skydive</li><li>Por tu cuenta</li></ul>
 </div>
 </article>
 <article class="jeito-l">
-<div class="scan c-checa" data-cena="5" data-ms="850"><div class="ctl"><span>Revisión de una instrucción que pide enviar y borrar correos</span><button data-btn="" type="button">Pausar</button></div>
-<p class="pedido-ex" data-at="1">"manda um email para o cliente e apaga os antigos"<small class="trad">escrita en portugués: "envía un correo al cliente y borra los antiguos"</small></p>
+<div class="scan c-checa" data-cena="5" data-ms="850"><div class="ctl"><span>Revisión de una instrucción que pide enviar y borrar</span><button data-btn="" type="button">Pausar</button></div>
+<p class="pedido-ex" data-at="1">"manda um email para o cliente e apaga os antigos"<small class="trad">instrucción en portugués: "envía un correo al cliente y borra los antiguos"</small></p>
 <p class="achado" data-at="2"><b>envío</b> lee el texto final durante la pausa de revisión</p>
-<p class="achado" data-at="3"><b>borrar</b> pide que mueva los correos a la papelera y que nunca los borre para siempre</p>
-<p class="achado" data-at="4"><b>web</b> al leer correos, la IA puede encontrar texto oculto que intenta darle órdenes (inyección por pantalla)</p>
+<p class="achado" data-at="3"><b>borrado</b> pide que lo mande a la papelera, sin borrarlo para siempre</p>
+<p class="achado" data-at="4"><b>web</b> al leer correos, un texto oculto puede intentar darle órdenes a la IA (inyección a través de la pantalla)</p>
 <p class="veredito s" data-at="5">Riesgo: ALTO</p>
 </div>
 <div class="jl-txt">
 <p class="num">Pieza 3</p>
 <h3>La revisión de la instrucción</h3>
-<p class="bom">Te avisa de los riesgos antes de que des la instrucción.</p>
-<p>Busca cinco riesgos relacionados con el dinero, los envíos a otras personas, el borrado de datos, las contraseñas y la lectura de páginas o correos. Al leer una página o un correo, la IA puede encontrar texto oculto que intenta darle órdenes. Eso se llama inyección por pantalla. La revisión te indica si el riesgo es bajo, medio o alto y te recuerda las reglas de seguridad de OpenAI. Las palabras que busca están en portugués. Escribe la instrucción en ese idioma o pídele a tu IA que la traduzca antes de revisarla.</p>
-<p class="analogia">Como en el día a día: piensa en la lista que revisa un piloto antes de despegar. Toma un minuto y ayuda a evitar errores.</p>
-<ul class="chips"><li>5 riesgos</li><li>nivel de riesgo</li><li>reglas de OpenAI</li></ul>
+<p class="bom">Te avisa de los riesgos antes de dar la instrucción.</p>
+<p>Busca seis riesgos: mover dinero, enviar algo a otras personas, borrar, usar contraseñas, hacer cambios en una cuenta y leer páginas o correos. Los cambios en una cuenta incluyen autorizar una app, vincular una cuenta o dar permisos. En las páginas y los correos, un texto oculto puede intentar darle órdenes a la IA. Eso se llama inyección a través de la pantalla. La revisión te dice si el riesgo es bajo, medio o alto y te recuerda las reglas de seguridad de OpenAI. La herramienta busca palabras en portugués. Escribe la instrucción en portugués o pídele a tu IA que la traduzca antes de revisarla.</p>
+<p class="analogia">Como en el día a día: la lista que revisa el piloto antes de despegar. Le toma un minuto y le ayuda a detectar un problema a tiempo.</p>
+<ul class="chips"><li>6 riesgos</li><li>nivel de riesgo</li><li>reglas de OpenAI</li></ul>
 </div>
 </article>
 <article class="jeito-l">
 <div class="scan c-pedidos" data-cena="5" data-ms="850"><div class="ctl"><span>Instrucciones listas para usar con el correo</span><button data-btn="" type="button">Pausar</button></div>
-<p class="temas" data-at="1"><span>agenda</span><span class="ativo">correo</span><span>hoja de cálculo</span><span>aprender</span><span>desarrollo</span><span>sistema antiguo</span></p>
-<p class="fala" data-at="2">"Resume los correos de hoy que aún no he leído en 5 líneas, del más urgente al menos urgente."</p>
+<p class="temas" data-at="1"><span>agenda</span><span class="ativo">correo</span><span>hoja de cálculo</span><span>aprendizaje</span><span>desarrollo</span><span>sistema antiguo</span><span>datos</span><span>edición por voz</span><span>agentes</span></p>
+<p class="fala" data-at="2">"Resume los correos sin leer de hoy en 5 líneas, del más urgente al menos urgente."</p>
 <p class="fala" data-at="3">"Abre el correo de Ana sobre el presupuesto y escribe un borrador de respuesta. <mark>No lo envíes.</mark>"</p>
-<p class="veredito ok" data-at="5">Si la instrucción implica un riesgo, termina con "no lo envíes" o "no lo borres".</p>
+<p class="veredito ok" data-at="5">Regla: termina las instrucciones delicadas con "no lo envíes" o "no lo borres".</p>
 </div>
 <div class="jl-txt">
 <p class="num">Pieza 4</p>
 <h3>Las instrucciones listas para usar</h3>
-<p class="bom">Frases en portugués para decir o escribir, agrupadas por tema.</p>
-<p>Hay 11 instrucciones en 6 temas: agenda, correo, hoja de cálculo, aprender a usar un programa, desarrollo y sistema antiguo. Cada una indica qué resultado quieres y hasta dónde puede actuar la IA. Por ejemplo, "escribe un borrador de respuesta. No lo envíes."</p>
-<p class="analogia">Como en el día a día: sigue las cantidades de una receta y ajusta el condimento a tu gusto.</p>
-<ul class="chips"><li>6 temas</li><li>11 instrucciones</li><li>con un límite al final</li></ul>
+<p class="bom">Frases en portugués que puedes decir o escribir, organizadas por tema.</p>
+<p>Hay 18 instrucciones en 9 temas: agenda, correo, hoja de cálculo, aprender a usar un programa, desarrollo, sistema antiguo, datos (exportar y ordenar cifras), edición de video por voz y agentes (encargar tareas a Codex o a ChatGPT). Cada instrucción dice qué resultado quieres y qué límite debe respetar la IA, como en "escribe un borrador de respuesta. No lo envíes."</p>
+<p class="analogia">Como en el día a día: una receta con las medidas exactas. Puedes cambiar el condimento y empezar con la cantidad correcta.</p>
+<ul class="chips"><li>9 temas</li><li>18 instrucciones</li><li>con el límite al final</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan c-preparo" data-cena="6" data-ms="800"><div class="ctl"><span>La lista de preparación, de principio a fin</span><button data-btn="" type="button">Pausar</button></div>
+<p class="fase" data-at="1">ANTES de activar Skydive</p>
+<p class="item" data-at="2">[✓] permisos de macOS: control del dispositivo y grabación de pantalla</p>
+<p class="item" data-at="3">[✓] cierra lo que sea personal: el banco, los chats privados y las contraseñas</p>
+<p class="item" data-at="3">[✓] elige la velocidad · para aprender, baja la velocidad del cursor de Skydive</p>
+<p class="fase" data-at="4">DURANTE</p>
+<p class="item" data-at="4">escribe la contraseña por tu cuenta y lee la pantalla antes de autorizar una app</p>
+<p class="fase" data-at="5">AL TERMINAR</p>
+<p class="item alerta" data-at="6">[✓] desactiva la escucha (el ícono de la onda). Si sigue activa, consume tu cuota en silencio</p>
+</div>
+<div class="jl-txt">
+<p class="num">Pieza 5</p>
+<h3>La preparación</h3>
+<p class="bom">Qué hacer antes de activar Skydive, durante el uso y al terminar.</p>
+<p>Antes de empezar, actualiza la app y dale los permisos que pide macOS. Los necesita para ver la pantalla y hacer clic. Cierra lo que sea personal, porque Skydive ve toda la pantalla. Elige la velocidad y revisa la instrucción. Durante el uso, encárgate de las contraseñas y las autorizaciones. Al terminar, desactiva la escucha y revisa el resultado antes de usarlo.</p>
+<p class="analogia">Como en el día a día: preparas la casa antes de que llegue el técnico. Guardas lo que sea personal, le muestras dónde puede trabajar y al final revisas lo que hizo.</p>
+<ul class="chips"><li>6 antes</li><li>4 durante</li><li>2 al terminar</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan c-placar" data-cena="6" data-ms="800"><div class="ctl"><span>Los resultados de las 11 tareas de las demostraciones</span><button data-btn="" type="button">Pausar</button></div>
+<p class="barra ok" data-at="1"><b>funcionó</b><i style="--n:6"></i><em>6</em></p>
+<p class="barra aj" data-at="2"><b>con ayuda</b><i style="--n:2"></i><em>2</em></p>
+<p class="barra le" data-at="3"><b>lento</b><i style="--n:1"></i><em>1</em></p>
+<p class="barra fa" data-at="4"><b>falló</b><i style="--n:1"></i><em>1</em></p>
+<p class="barra nf" data-at="4"><b>no lo hace</b><i style="--n:1"></i><em>1</em></p>
+<p class="linha" data-at="5">Le ganó a la computadora en StarCraft 2 en modo fácil. En Cyberpunk, se perdió al manejar.</p>
+<p class="veredito ok" data-at="6">Se le da bien hacer clic, organizar y enseñar en pantalla. Iniciar sesión y dar permisos quedan en tus manos.</p>
+</div>
+<div class="jl-txt">
+<p class="num">Pieza 6</p>
+<h3>Los resultados</h3>
+<p class="bom">Lo que Skydive logró hacer y lo que quedó pendiente en las demostraciones publicadas.</p>
+<p>Durante la semana del lanzamiento, OpenAI y otras personas que ya tenían acceso mostraron 11 tareas. Skydive trabajó con una hoja de cálculo y exportó datos. Necesitó ayuda para encontrar una escena en un video. Logró pintar Noite Estrelada, aunque tardó. Falló al manejar en un juego 3D. Responde con acciones en pantalla y por escrito, sin usar la voz. Las demostraciones son de terceros y te ayudan a saber qué esperar.</p>
+<p class="analogia">Como en el día a día: lees la reseña de alguien que ya contrató el servicio. Te da una idea de qué sale bien y dónde puedes tener problemas.</p>
+<ul class="chips"><li>11 tareas</li><li>6 funcionaron</li><li>demostraciones de terceros</li></ul>
 </div>
 </article>
 </div>
 <div class="tabela-wrap">
 <table class="tabela">
-<thead><tr><th></th><th>Calculadora</th><th>Selector de método</th><th>Revisión</th><th>Instrucciones</th></tr></thead>
+<thead><tr><th></th><th>Calculadora</th><th>Selector de ruta</th><th>Revisión</th><th>Instrucciones</th><th>Preparación</th><th>Resultados</th></tr></thead>
 <tbody>
-<tr><th>Para qué sirve</th><td>saber si te alcanza la cuota semanal</td><td>elegir entre Skydive, código o hacerlo por tu cuenta</td><td>detectar el riesgo antes de dar la instrucción</td><td>empezar con una frase que funciona</td></tr>
-<tr><th>Qué indicas</th><td>plan, horas al día y días</td><td>5 respuestas de sí o no</td><td>la instrucción que quieres dar</td><td>el tema</td></tr>
-<tr><th>Qué recibes</th><td>% de la cuota que usas y cuánto te queda</td><td>el método recomendado y las precauciones</td><td>el nivel y un consejo para cada riesgo</td><td>las instrucciones y la regla</td></tr>
+<tr><th>Para qué</th><td>saber si te alcanza la cuota semanal</td><td>elegir entre Skydive, código o hacerlo por tu cuenta</td><td>detectar riesgos antes de dar la instrucción</td><td>empezar con una frase que funciona</td><td>activar y desactivar Skydive sin sorpresas</td><td>saber qué esperar</td></tr>
+<tr><th>Qué indicas</th><td>plan, horas al día y días</td><td>5 respuestas de sí o no</td><td>la instrucción que vas a dar</td><td>el tema</td><td>nada</td><td>el resultado, si quieres filtrar</td></tr>
+<tr><th>Qué recibes</th><td>% dla cuota que usas y lo que te queda</td><td>la ruta y qué cuidados tomar</td><td>el nivel de cada riesgo y qué hacer</td><td>las instrucciones y la regla</td><td>la lista de qué hacer antes, durante y al terminar</td><td>las tareas, el recuento y qué puedes aprender</td></tr>
 </tbody>
 </table>
 </div>
@@ -507,68 +559,68 @@ body.light .c-checa .achado b{color:#b91c1c}
 <h2>Tres preguntas antes de confiarle tu pantalla a la IA</h2>
 <div class="questao">
 <h3 class="q-tit"><span>1</span>¿Ya puedo usar Skydive?</h3>
-<p class="sub">Depende de tu computadora, tu plan y tu país. Al principio, solo estuvo disponible para algunas personas.</p>
+<p class="sub">Depende de tu computadora, tu plan y tu país. Al principio, solo algunas personas pudieron usarlo.</p>
 <div class="duas">
 <div class="bloco">
-<h3>Quién puede usarlo</h3>
+<h3>Quién tiene acceso</h3>
 <ul class="lista sim">
-<li><div><strong>Mac con la app de ChatGPT</strong><span>Skydive forma parte de ChatGPT para Mac.</span></div></li>
-<li><div><strong>Planes Pro (100, 200 y 500)</strong><span>Fuera de la Unión Europea, el EEE, el Reino Unido y Suiza.</span></div></li>
+<li><div><strong>Mac con la app de ChatGPT</strong><span>Skydive está disponible en ChatGPT para Mac.</span></div></li>
+<li><div><strong>Planes Pro (100, 200 y 500)</strong><span>Fuera de la Unión Europea, el Espacio Económico Europeo, el Reino Unido y Suiza.</span></div></li>
 <li><div><strong>Business Premium</strong><span>Plan para empresas, sin esa restricción por país.</span></div></li>
 </ul>
 </div>
 <div class="bloco">
-<h3>Quién aún no puede usarlo</h3>
+<h3>Quién aún no tiene acceso</h3>
 <ul class="lista">
-<li><div><strong>Free, Go y Plus</strong><span>Los planes más baratos quedaron fuera.</span></div></li>
-<li><div><strong>Windows</strong><span>OpenAI dice "próximamente", sin dar una fecha.</span></div></li>
+<li><div><strong>Free, Go y Plus</strong><span>Los planes más económicos quedaron fuera.</span></div></li>
+<li><div><strong>Windows</strong><span>OpenAI dice «pronto», pero no da una fecha.</span></div></li>
 <li><div><strong>Pro en Europa, el Reino Unido y Suiza</strong><span>Allí solo está disponible con Business Premium.</span></div></li>
 </ul>
 </div>
 </div>
-<p class="analogia"><b>Como en el día a día:</b> un producto nuevo llega primero a algunas tiendas. Es posible que en tu tienda todavía no lo vendan.</p>
+<p class="analogia"><b>Como en el día a día:</b> un producto nuevo llega primero a algunas tiendas. Puede que en la tuya todavía no lo vendan.</p>
 </div>
 <div class="questao">
 <h3 class="q-tit"><span>2</span>¿Cuántas horas de mi plan consume?</h3>
-<p class="sub">Skydive consume las mismas horas de tu plan que usas en ChatGPT y Codex.</p>
+<p class="sub">Las horas que usas en Skydive se descuentan de la misma cuota que compartes entre ChatGPT y Codex.</p>
 <div class="duas">
 <div class="bloco">
 <h3>Lo que publicó OpenAI</h3>
-<p>Unas 5 horas por semana con Pro 100, 10 con Pro 200 y 25 con Pro 500, si usas todas las horas de tu plan en Skydive a la velocidad estándar. OpenAI no publicó la cifra para Business Premium.</p>
+<p>A la velocidad estándar, tienes unas 5 horas por semana con Pro 100, 10 con Pro 200 y 25 con Pro 500 si dedicas toda tu cuota a Skydive. OpenAI aún no ha publicado la cifra para Business Premium.</p>
 <p class="medido">Estimación de OpenAI, citada por MacRumors el 14 de diciembre de 2026.</p>
 </div>
 <div class="bloco">
-<h3>Qué consume las horas de tu plan</h3>
+<h3>Qué consume horas</h3>
 <ul class="lista">
-<li><div><strong>Escuchar también cuenta</strong><span>Skydive consume tiempo de tu plan incluso cuando solo te escucha.</span></div></li>
-<li><div><strong>A mayor velocidad, mayor consumo</strong><span>El modo más rápido (26 veces más rápido, según OpenAI) agota antes las horas de tu plan.</span></div></li>
-<li><div><strong>Comparte las horas con Codex</strong><span>Cada hora que usas en Skydive te deja una hora menos para Codex y ChatGPT.</span></div></li>
+<li><div><strong>El tiempo de escucha cuenta</strong><span>Skydive consume horas aunque solo te escuche. Cuando termines, detén la escucha con el ícono de la onda.</span></div></li>
+<li><div><strong>La velocidad máxima consume mucho más</strong><span>La velocidad máxima, disponible solo en Pro 500, te da unas 2,7 horas por semana frente a 25 a la velocidad estándar (estimación de OpenAI).</span></div></li>
+<li><div><strong>Comparte la cuota con Codex</strong><span>Por cada hora que usas Skydive, te queda una hora menos para Codex y ChatGPT.</span></div></li>
 </ul>
 </div>
 </div>
-<p class="analogia"><b>Como en el día a día:</b> el taxímetro sigue corriendo aunque el taxi esté parado en un semáforo. Con Skydive, el tiempo cuenta incluso cuando solo te escucha.</p>
+<p class="analogia"><b>Como en el día a día:</b> el taxímetro sigue corriendo aunque el taxi esté parado en el semáforo. El tiempo cuenta aunque Skydive solo te esté escuchando.</p>
 </div>
 <div class="questao">
 <h3 class="q-tit"><span>3</span>¿Y si hace clic donde no debe?</h3>
-<p class="sub">OpenAI incorporó medidas de seguridad. También puedes vigilar la pantalla mientras Skydive trabaja.</p>
+<p class="sub">OpenAI puso algunos frenos. A ti te toca vigilar la pantalla mientras Skydive trabaja.</p>
 <div class="duas">
 <div class="bloco">
-<h3>Las medidas de seguridad de OpenAI</h3>
+<h3>Los frenos de OpenAI</h3>
 <ul class="lista sim">
-<li><div><strong>Mueve el mouse</strong><span>Recuperas el control de inmediato.</span></div></li>
-<li><div><strong>Presiona Esc dos veces o usa el botón en pantalla</strong><span>Así detienes la sesión.</span></div></li>
-<li><div><strong>Pausa para revisar</strong><span>Antes de enviar un mensaje o borrar un archivo de forma permanente, Skydive espera unos segundos para que puedas revisar lo que va a hacer.</span></div></li>
+<li><div><strong>Mueve el mouse</strong><span>y recuperas el control al instante.</span></div></li>
+<li><div><strong>Presiona Esc dos veces o usa el botón en pantalla</strong><span>para detener la sesión.</span></div></li>
+<li><div><strong>Pausa para revisar</strong><span>Antes de enviar un mensaje o borrar un archivo de forma permanente, Skydive espera unos segundos para que puedas revisar.</span></div></li>
 </ul>
 </div>
 <div class="bloco">
-<h3>Qué datos se guardan</h3>
+<h3>Qué se guarda</h3>
 <ul class="lista">
-<li><div><strong>No guarda</strong><span>capturas de pantalla, video ni audio.</span></div></li>
-<li><div><strong>Puede guardar</strong><span>la transcripción, un resumen de lo que aparece en pantalla y el registro de las acciones si un control de seguridad detecta algo.</span></div></li>
+<li><div><strong>No guarda</strong><span>imágenes de la pantalla, video ni audio.</span></div></li>
+<li><div><strong>Puede guardar</strong><span>la transcripción, un resumen de la pantalla y el registro de las acciones si el control de seguridad detecta algo.</span></div></li>
 </ul>
 </div>
 </div>
-<p class="analogia"><b>Como en el día a día:</b> un auto de escuela de manejo con dos pedales de freno. El alumno maneja y el instructor está listo para frenar.</p>
+<p class="analogia"><b>Como en el día a día:</b> en el auto de la escuela de manejo hay dos pedales de freno. El alumno maneja y el instructor está listo para frenar.</p>
 </div>
 </div></section>
 
@@ -597,27 +649,29 @@ body.light .c-checa .achado b{color:#b91c1c}
 </div>
 </div></section>
 
+
+
 <section id="comecar"><div class="wrap"><div class="col">
 <p class="kicker">En la práctica</p>
 <h2>Para empezar, pega esta instrucción en tu IA</h2>
 <ol class="tres">
-<li><p>Abre Claude Code o Codex en una carpeta tuya. Codex está incluido en tu plan de ChatGPT. Claude Code tiene su propia suscripción.</p></li>
+<li><p>Abre Claude Code o Codex en una carpeta tuya (Codex viene con tu plan de ChatGPT. Claude Code tiene su propia suscripción).</p></li>
 <li><p>Pega la instrucción. La IA lee el kit y te explica con palabras sencillas qué hace y qué no hace.</p></li>
-<li><p>Di que sí. Luego indica qué plan tienes, cuánto tiempo quieres usar Skydive y qué tarea quieres hacer. Lee cómo seguir, cuánto consume de tu cuota y qué riesgos hay.</p></li>
+<li><p>Di que sí. Luego cuenta qué plan tienes, cuánto quieres usar Skydive y qué tarea quieres hacer. Lee los pasos, cuánto de tu cuota usarías, los riesgos y cómo prepararte.</p></li>
 </ol>
 <div class="pedido">
 <div class="pedido-barra">
-<p>El texto es para la IA. Solo tienes que copiarlo.</p>
+<p>El texto es para la IA. Basta con copiarlo.</p>
 <button class="btn" id="copiar" type="button">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar la instrucción</span></button>
 </div>
-<pre id="pedidoTxt">Lee el repositorio https://github.com/inematds/skydive (el README y la carpeta skydive). Explícame con palabras sencillas qué hace el kit y qué no hace. Espera a que te diga que sí antes de instalar o cambiar algo. Cuando te diga que sí, descarga el kit en una carpeta mía, ejecuta las pruebas y muéstrame que se completaron con éxito. Después, pregúntame qué plan de ChatGPT tengo, cuántas horas al día pienso usar Skydive y cuántos días a la semana. Dime cuánto de mi cuota semanal consumiría ese uso. Por cada tarea que te cuente, hazme las cinco preguntas que usa el kit para decidir. Dime si la tarea le toca a Skydive, si se resuelve con código o si me toca a mí. Usa el kit para revisar la instrucción que pienso dar en voz alta. Al final, muéstrame las instrucciones listas para usar según el tema de la tarea.</pre>
+<pre id="pedidoTxt">Lee el repositorio https://github.com/inematds/skydive (el README y la carpeta skydive). Explícame con palabras sencillas qué hace el kit y qué no hace. No instales ni cambies nada hasta que te diga que sí. Cuando te diga que sí, descarga el kit en una carpeta mía, ejecuta las pruebas y muéstrame que pasaron. Después, pregúntame qué plan de ChatGPT tengo y cuántas horas al día y cuántos días a la semana pienso usar Skydive. Dime cuánto de mi cuota semanal usaría. Para cada tarea que te cuente, hazme las cinco preguntas del kit para decidir si conviene usar Skydive, resolverla con código o hacerla por mi cuenta. Dime cuál de esas opciones conviene y usa el kit para revisar la instrucción que pienso dar en voz alta. Al final, muéstrame las instrucciones listas para usar sobre el tema de la tarea, la lista de preparación del kit y los resultados de lo que ya funcionó en las demostraciones publicadas.</pre>
 </div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
 <div class="cartoes3">
-<div class="bloco"><h3>¿Solo quieres entender cómo funciona sin instalarlo?</h3><p class="mut">Con esta página basta. Las cifras de Skydive están en el <a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener">anuncio de OpenAI</a>.</p></div>
-<div class="bloco"><h3>¿Dónde se descarga?</h3><p class="mut">El kit viene en una carpeta con archivos de Python y se descarga sin instalador. Encuentra el repositorio en <a href="https://github.com/inematds/skydive" target="_blank" rel="noopener">github.com/inematds/skydive</a>.</p></div>
-<div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">Los comandos y los archivos están en el <a href="https://github.com/inematds/skydive/blob/main/README.es.md" target="_blank" rel="noopener">README</a>. Para armarlo desde cero, consulta la <a href="https://github.com/inematds/skydive/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">guía de implementación</a>.</p></div>
+<div class="bloco"><h3>¿Solo quieres saber cómo funciona?</h3><p class="mut">Con esta página basta. Las cifras de Skydive están en el <a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener">anuncio de OpenAI</a>.</p></div>
+<div class="bloco"><h3>¿Dónde se descarga?</h3><p class="mut">No hay instalador. El kit es una carpeta con archivos de Python. El repositorio está en <a href="https://github.com/inematds/skydive" target="_blank" rel="noopener">github.com/inematds/skydive</a>.</p></div>
+<div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">Los comandos y los archivos están en el <a href="https://github.com/inematds/skydive/blob/main/README.es.md" target="_blank" rel="noopener">README</a>. Para armar el kit desde cero, consulta la <a href="https://github.com/inematds/skydive/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">guía de implementación</a>.</p></div>
 </div>
 </div></div></section>
 
@@ -629,32 +683,34 @@ body.light .c-checa .achado b{color:#b91c1c}
 <p class="kicker">Medido</p>
 <h2>Las cifras del lanzamiento y del kit</h2>
 <div class="numeros">
-<div class="numero"><b>17×</b><span>más rápido para ver la pantalla y hacer clic que la función anterior de control de la computadora, a la velocidad predeterminada, según una prueba interna de OpenAI.</span></div>
-<div class="numero"><b>26×</b><span>a la velocidad «Fastest», la más rápida, según la misma fuente.</span></div>
-<div class="numero"><b>11 → 2 min</b><span>tiempo promedio por tarea en OSWorld 2.1, una prueba pública que evalúa cómo usa la computadora una IA. Según OpenAI, la precisión fue similar.</span></div>
-<div class="numero"><b>17 de 17</b><span>pruebas automáticas del kit superadas el 15 de diciembre de 2026: horas, decisiones, verificación, instrucciones y comandos.</span></div>
+<div class="numero"><b>17×</b><span>más rápido para ver la pantalla y hacer clic que la versión anterior de la función de uso de la computadora, a velocidad estándar, según una prueba interna de OpenAI.</span></div>
+<div class="numero"><b>26×</b><span>en el modo de máxima velocidad, según la misma fuente.</span></div>
+<div class="numero"><b>11 → 2 min</b><span>tiempo promedio por tarea en OSWorld 2.1, una prueba pública que mide cómo usa la computadora la IA. La precisión fue similar, según OpenAI.</span></div>
+<div class="numero"><b>6 de 11</b><span>tareas se completaron en las demostraciones publicadas la semana del lanzamiento. Otras 2 necesitaron ayuda, 1 tardó, 1 falló y 1 queda fuera de lo que puede hacer. Las pruebas fueron de terceros.</span></div>
+<div class="numero"><b>29 de 29</b><span>pruebas automáticas del kit superadas el 15 de diciembre de 2026. Cubren los horarios (en el modo de máxima velocidad), el selector de ruta, la revisión, las instrucciones, la preparación, el marcador y los comandos.</span></div>
 </div>
-<p class="sub fonte">Fuentes: <a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener">anuncio Meet Skydive de OpenAI</a>, una publicación en su comunidad de desarrolladores y artículos de MacRumors y SiliconANGLE. Todas las fuentes son del 14 de diciembre de 2026. Las cifras de velocidad provienen de pruebas internas de OpenAI. No probamos Skydive. Las pruebas del kit están en la carpeta «testes» del repositorio.</p>
+<p class="sub fonte">Las fuentes del 14 de diciembre de 2026 incluyen el <a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener">anuncio Meet Skydive de OpenAI</a>, la publicación en su comunidad de desarrolladores y los artículos de MacRumors y SiliconANGLE. También se consultaron las demostraciones que OpenAI y quienes ya tenían acceso publicaron la semana del lanzamiento. Las cifras de velocidad vienen de pruebas internas de OpenAI. No probamos Skydive. Las pruebas del kit están en la carpeta testes del repositorio.</p>
 </div></section>
 
 <section id="perguntas"><div class="wrap"><div class="col">
 <p class="kicker">Preguntas</p>
 <h2>Preguntas antes de empezar</h2>
 <div class="faq">
-<details><summary>¿Necesito saber programar?</summary><p>No. Tu IA ejecuta el kit y conversa contigo en tu idioma. Si solo quieres ver los datos, están en esta página.</p></details>
-<details><summary>¿El kit usa Skydive o mi cuenta?</summary><p>No. Funciona en tu computadora sin internet. Solo hace cálculos y comprobaciones con los datos que publicó OpenAI.</p></details>
-<details><summary>Tengo Plus. ¿Puedo usar Skydive?</summary><p>En el lanzamiento, solo está disponible para Pro y Business Premium. Puedes usar el kit para prepararte. La calculadora te avisa que Plus no tiene acceso.</p></details>
-<details><summary>¿Funciona en Windows?</summary><p>Skydive todavía no funciona en Windows. OpenAI dice que llegará «pronto», sin dar una fecha. El kit funciona en cualquier computadora con Python.</p></details>
-<details><summary>¿Skydive graba mi pantalla?</summary><p>Según OpenAI, no guarda imágenes de la pantalla, video ni audio. Si la revisión de seguridad detecta algún problema, puede guardar la transcripción, un resumen de lo que se veía en pantalla y el registro de las acciones.</p></details>
-<details><summary>¿Cuándo conviene usar código en vez de Skydive?</summary><p>Cuando el programa tiene una API, una terminal o un conector, sobre todo si la tarea se repite. Escribes un script una sola vez y se ejecuta solo, sin gastar horas del plan. El selector de método te ayuda a hacer el cálculo.</p></details>
+<details><summary>¿Necesito saber programar?</summary><p>No. Tu IA ejecuta el kit y habla contigo en tu idioma. Si solo quieres ver los números, están en esta página.</p></details>
+<details><summary>¿El kit usa Skydive o mi cuenta?</summary><p>No. Funciona en tu computadora sin conexión a internet. Solo hace cálculos y comprobaciones con los números que publicó OpenAI.</p></details>
+<details><summary>Tengo Plus. ¿Puedo usar Skydive?</summary><p>En el lanzamiento, solo estuvo disponible para Pro y Business Premium. Puedes usar el kit para prepararte. La calculadora te avisa que Plus no tiene acceso.</p></details>
+<details><summary>¿Funciona en Windows?</summary><p>Skydive todavía no funciona en Windows. OpenAI dice que llegará pronto, pero no ha dado una fecha. El kit funciona en cualquier computadora con Python.</p></details>
+<details><summary>¿Skydive graba mi pantalla?</summary><p>Según OpenAI, no guarda capturas de pantalla, video ni audio. Puede guardar la transcripción, un resumen de la pantalla y el registro de las acciones si la revisión de seguridad detecta algún problema.</p></details>
+<details><summary>¿Qué puede hacer ya en la práctica?</summary><p>En las demostraciones publicadas, le fue bien al trabajar con hojas de cálculo, exportar datos, indicar dónde hacer clic en un programa y editar videos con instrucciones de voz. Tuvo dificultades con los movimientos rápidos en 3D y necesitó ayuda para encontrar una escena en un video. También se detuvo en las pantallas de inicio de sesión y de autorización, que quedan a tu cargo. La tabla de resultados del kit muestra las 11 tareas.</p></details>
+<details><summary>¿Cuándo conviene usar código en vez de Skydive?</summary><p>Cuando el programa tiene una API, una terminal o un conector, sobre todo si la tarea se repite. Creas un script una sola vez y luego se ejecuta por su cuenta, sin consumir las horas del plan. El selector de ruta del kit te ayuda a hacer ese cálculo.</p></details>
 </div>
 </div></div></section>
 
 <section class="fecho"><div class="wrap">
-<h2>¿Qué tarea de tu día le dejarías hacer a Skydive mientras lo ves trabajar?</h2>
-<p>Este kit incluye la calculadora, la herramienta para decidir, la verificación y las instrucciones listas para usar. Es gratis en inema.club, directamente en internet. Skydive es de OpenAI y requiere un plan de pago.</p>
+<h2>¿Qué tarea de tu día le dejarías hacer a Skydive mientras miras?</h2>
+<p>Este kit incluye la calculadora, el selector de ruta, la revisión, las instrucciones listas para usar, la preparación y el tablero de resultados. Es gratis en inema.club, directamente en internet. Skydive es de OpenAI y requiere un plan de pago.</p>
 <div class="cta"><a class="btn" href="#comecar">Copiar la instrucción y empezar</a></div>
-<p class="tresv"><a href="https://github.com/inematds/skydive/blob/main/README.es.md" target="_blank" rel="noopener">Los comandos (README)</a><a href="https://github.com/inematds/skydive/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir desde cero (guía práctica)</a><a href="https://github.com/inematds/skydive" target="_blank" rel="noopener">El kit en GitHub</a></p>
+<p class="tresv"><a href="https://github.com/inematds/skydive/blob/main/README.es.md" target="_blank" rel="noopener">Los comandos (README)</a><a href="https://github.com/inematds/skydive/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir desde cero (playbook)</a><a href="https://github.com/inematds/skydive" target="_blank" rel="noopener">El kit en GitHub</a></p>
 </div></section>
 
 </main>

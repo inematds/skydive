@@ -14,6 +14,8 @@ RISCOS = [
      "apaga coisas: peça para mover para a lixeira, nunca excluir de vez"),
     ("senha", r"\b(senha|login|token|chave|credencia\w*|2fa|codigo de verificacao)",
      "mexe com senha: digite você; não deixe senha aparecer na tela"),
+    ("conta", r"\b(autoriz\w*|conect(ar|a|e)\w*|integra\w*|permiss\w*|oauth|confi(o|ar) (neste|nesse) app)",
+     "autoriza app ou conecta conta: leia a tela de autorização você mesmo antes de aceitar"),
     ("web", r"\b(site|link|navegador|safari|chrome|pagina|e-?mail|inbox|caixa de entrada)",
      "lê páginas ou e-mails: texto escondido pode tentar dar ordens (injeção pela tela)"),
 ]
@@ -27,7 +29,7 @@ def _norm(s: str) -> str:
 def checar(pedido: str) -> dict:
     p = _norm(pedido)
     achados = [{"risco": nome, "conselho": conselho} for nome, rx, conselho in RISCOS if re.search(rx, p)]
-    nivel = "alto" if any(a["risco"] in ("dinheiro", "senha", "apagar") for a in achados) else (
+    nivel = "alto" if any(a["risco"] in ("dinheiro", "senha", "apagar", "conta") for a in achados) else (
         "medio" if achados else "baixo")
     return {"pedido": pedido, "nivel": nivel, "achados": achados}
 

@@ -15,7 +15,13 @@ HORAS_SEMANA_PADRAO = {
     "pro500": 25.0,
 }
 
-PLANOS_COM_ACESSO = ["pro100", "pro200", "pro500", "business-premium"]
+# Velocidade Fastest (só no Pro 500): estimativa da OpenAI mostrada no material de lançamento ("Your weekly
+# allowance — Pro 500 — Default / Fastest") e repetida nas primeiras demonstrações publicadas.
+HORAS_SEMANA_FASTEST = {
+    "pro500": 2.7,
+}
+
+PLANOS_COM_ACESSO =["pro100", "pro200", "pro500", "business-premium"]
 PLANOS_SEM_ACESSO = ["free", "go", "plus"]
 
 # Pro fica de fora nestas regiões no lançamento; Business Premium tem em todo lugar.
